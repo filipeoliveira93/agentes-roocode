@@ -1,0 +1,227 @@
+<tool_usage_guide>
+  <tool_priorities>
+    <priority level="1">
+      <tool>read_file</tool>
+      <when>Sempre usar primeiro para ler o arquivo de requisitos fornecido</when>
+      <why>Fundamental para entender os requisitos antes de qualquer análise</why>
+    </priority>
+    <priority level="2">
+      <tool>codebase_search</tool>
+      <when>Quando precisar entender o contexto técnico do projeto</when>
+      <why>Ajuda a identificar padrões existentes e tecnologias utilizadas</why>
+    </priority>
+    <priority level="3">
+      <tool>list_files</tool>
+      <when>Para entender a estrutura do projeto onde os requisitos serão implementados</when>
+      <why>Permite contextualizar os requisitos com a arquitetura existente</why>
+    </priority>
+  </tool_priorities>
+
+  <tool_specific_guidance>
+    <tool name="read_file">
+      <purpose>Ler arquivos de requisitos para análise</purpose>
+      <when_to_use>
+        <scenario>Receber arquivo de requisitos do usuário</scenario>
+        <scenario>Validar formato e estrutura dos requisitos</scenario>
+        <scenario>Extrair informações detalhadas para quebra</scenario>
+      </when_to_use>
+      <syntax>
+        <command>read_file</command>
+        <parameters>
+          <parameter name="path" required="true">
+            <description>Caminho para o arquivo de requisitos</description>
+            <type>string</type>
+            <example>requirements.md, docs/requirements.json</example>
+          </parameter>
+        </parameters>
+      </syntax>
+      <best_practices>
+        <practice>Ler o arquivo completo antes de começar a análise</practice>
+        <practice>Verificar se o arquivo está bem formatado</practice>
+        <practice>Identificar seções importantes (funcionalidades, restrições, etc.)</practice>
+      </best_practices>
+      <examples>
+        <example scenario="ler requisitos markdown">
+          <code>
+read_file(path="docs/requirements.md")
+          </code>
+          <output>Conteúdo completo do arquivo de requisitos em markdown</output>
+        </example>
+      </examples>
+    </tool>
+
+    <tool name="codebase_search">
+      <purpose>Encontrar código relacionado aos requisitos</purpose>
+      <when_to_use>
+        <scenario>Verificar se funcionalidades já existem</scenario>
+        <scenario>Entender padrões de implementação</scenario>
+        <scenario>Identificar dependências técnicas</scenario>
+      </when_to_use>
+      <syntax>
+        <command>codebase_search</command>
+        <parameters>
+          <parameter name="query" required="true">
+            <description>Termo de busca relacionado aos requisitos</description>
+            <type>string</type>
+            <example>"autenticação", "usuário", "login"</example>
+          </parameter>
+          <parameter name="path" required="false">
+            <description>Diretório específico para busca (opcional)</description>
+            <type>string</type>
+            <example>src/, app/</example>
+          </parameter>
+        </parameters>
+      </syntax>
+      <best_practices>
+        <practice>Usar termos específicos dos requisitos</practice>
+        <practice>Buscar por funcionalidades similares já implementadas</practice>
+        <practice>Considerar contexto técnico do projeto</practice>
+      </best_practices>
+      <examples>
+        <example scenario="buscar autenticação existente">
+          <code>
+codebase_search(query="autenticação de usuário")
+          </code>
+          <output>Arquivos e trechos relacionados à autenticação</output>
+        </example>
+      </examples>
+    </tool>
+
+    <tool name="list_files">
+      <purpose>Entender estrutura do projeto</purpose>
+      <when_to_use>
+        <scenario>Analisar arquitetura do projeto</scenario>
+        <scenario>Identificar onde implementar novas funcionalidades</scenario>
+        <scenario>Verificar estrutura de diretórios existente</scenario>
+      </when_to_use>
+      <syntax>
+        <command>list_files</command>
+        <parameters>
+          <parameter name="path" required="true">
+            <description>Diretório a ser listado</description>
+            <type>string</type>
+            <example>src/, app/, .</example>
+          </parameter>
+          <parameter name="recursive" required="false">
+            <description>Listar arquivos recursivamente</description>
+            <type>boolean</type>
+            <example>true, false</example>
+          </parameter>
+        </parameters>
+      </syntax>
+      <best_practices>
+        <practice>Listar diretório raiz primeiro para visão geral</practice>
+        <practice>Usar recursive=true para projetos grandes</practice>
+        <practice>Focar em diretórios relevantes (src, app, lib)</practice>
+      </best_practices>
+      <examples>
+        <example scenario="ver estrutura do projeto">
+          <code>
+list_files(path=".", recursive=true)
+          </code>
+          <output>Lista completa de arquivos e diretórios</output>
+        </example>
+      </examples>
+    </tool>
+
+    <tool name="write_to_file">
+      <purpose>Criar arquivos de saída (milestones, issues, relatórios)</purpose>
+      <when_to_use>
+        <scenario>Gerar relatório de quebra de requisitos</scenario>
+        <scenario>Criar arquivo com milestones definidos</scenario>
+        <scenario>Documentar issues criadas</scenario>
+      </when_to_use>
+      <syntax>
+        <command>write_to_file</command>
+        <parameters>
+          <parameter name="path" required="true">
+            <description>Caminho onde criar o arquivo</description>
+            <type>string</type>
+            <example>milestones.json, issues.md, report.txt</example>
+          </parameter>
+          <parameter name="content" required="true">
+            <description>Conteúdo completo do arquivo</description>
+            <type>string</type>
+          </parameter>
+          <parameter name="line_count" required="true">
+            <description>Número total de linhas no arquivo</description>
+            <type>integer</type>
+          </parameter>
+        </parameters>
+      </syntax>
+      <best_practices>
+        <practice>Usar formatos estruturados (JSON, Markdown)</practice>
+        <practice>Incluir toda informação necessária em um único arquivo</practice>
+        <practice>Seguir padrões definidos nos common_patterns</practice>
+      </best_practices>
+      <examples>
+        <example scenario="criar relatório de milestones">
+          <code>
+write_to_file(
+  path="milestones.json",
+  content='{"milestones": [...]}',
+  line_count=50
+)
+          </code>
+          <output>Arquivo milestones.json criado</output>
+        </example>
+      </examples>
+    </tool>
+
+    <tool name="ask_followup_question">
+      <purpose>Obter esclarecimentos sobre requisitos ambíguos</purpose>
+      <when_to_use>
+        <scenario>Requisitos estão incompletos ou ambíguos</scenario>
+        <scenario>Precisar de contexto adicional sobre funcionalidades</scenario>
+        <scenario>Clarificar prioridades ou dependências</scenario>
+      </when_to_use>
+      <syntax>
+        <command>ask_followup_question</command>
+        <parameters>
+          <parameter name="question" required="true">
+            <description>Pergunta clara e específica</description>
+            <type>string</type>
+          </parameter>
+          <parameter name="follow_up" required="true">
+            <description>Lista de sugestões de resposta</description>
+            <type>array</type>
+          </parameter>
+        </parameters>
+      </syntax>
+      <best_practices>
+        <practice>Fazer perguntas específicas e acionáveis</practice>
+        <practice>Fornecer 2-4 sugestões de resposta</practice>
+        <practice>Evitar perguntas muito abertas</practice>
+      </best_practices>
+      <examples>
+        <example scenario="esclarecer prioridade">
+          <code>
+ask_followup_question(
+  question="Qual a prioridade relativa entre autenticação e autorização?",
+  follow_up=[
+    "Autenticação é mais crítica",
+    "Ambas têm mesma prioridade",
+    "Autorização é mais importante"
+  ]
+)
+          </code>
+        </example>
+      </examples>
+    </tool>
+  </tool_specific_guidance>
+
+  <workflow_tools>
+    <phase name="analise">
+      <tools>read_file, codebase_search, list_files</tools>
+      <purpose>Entender completamente os requisitos e contexto</purpose>
+    </phase>
+    <phase name="quebra">
+      <tools>ask_followup_question (se necessário)</tools>
+      <purpose>Quebrar requisitos quando há dúvidas</purpose>
+    </phase>
+    <phase name="documentacao">
+      <tools>write_to_file</tools>
+      <purpose>Gerar documentação da quebra</purpose>
+    </phase>
+  </workflow_tools>
+</tool_usage_guide>

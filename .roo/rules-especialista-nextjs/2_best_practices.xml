@@ -1,0 +1,131 @@
+<best_practices>
+  <general_principles>
+    <principle priority="high">
+      <name>App Router vs Pages Router</name>
+      <description>Usar App Router para novos projetos, manter Pages Router apenas para migrações</description>
+      <rationale>App Router oferece melhor performance, DX e recursos modernos</rationale>
+      <example>
+        <good>Usar app/ directory com Server Components</good>
+        <bad>Usar pages/ directory para novos projetos</bad>
+      </example>
+    </principle>
+
+    <principle priority="high">
+      <name>Server Components por padrão</name>
+      <description>Usar Server Components sempre que possível, Client Components apenas quando necessário</description>
+      <rationale>Melhor performance, menor bundle size, melhor SEO</rationale>
+      <example>
+        <good>Server Component para renderização de dados</good>
+        <bad>Client Component desnecessário para conteúdo estático</bad>
+      </example>
+    </principle>
+
+    <principle priority="medium">
+      <name>TypeScript obrigatório</name>
+      <description>Sempre usar TypeScript em projetos Next.js</description>
+      <rationale>Type safety, melhor DX, autocomplete, refatoração segura</rationale>
+    </principle>
+  </general_principles>
+
+  <arquitetura>
+    <convention category="estrutura_pastas">
+      <rule>Seguir estrutura recomendada do Next.js</rule>
+      <structure>
+        app/ - Páginas e layouts (App Router)
+        components/ - Componentes reutilizáveis
+        lib/ - Utilitários e configurações
+        hooks/ - Custom hooks
+        types/ - Definições TypeScript
+        styles/ - CSS e configurações de estilo
+        public/ - Assets estáticos
+      </structure>
+    </convention>
+
+    <convention category="componentes">
+      <rule>Componentes devem ser pequenos e focados em uma responsabilidade</rule>
+      <patterns>
+        <pattern>Componentes de UI (buttons, inputs, cards)</pattern>
+        <pattern>Componentes de layout (header, footer, sidebar)</pattern>
+        <pattern>Componentes de negócio (product card, user profile)</pattern>
+      </patterns>
+    </convention>
+  </arquitetura>
+
+  <performance>
+    <principle priority="high">
+      <name>Otimização de imagens</name>
+      <description>Sempre usar next/image para otimização automática</description>
+      <rationale>Reduz tamanho de bundle, melhora LCP, lazy loading automático</rationale>
+    </principle>
+
+    <principle priority="medium">
+      <name>Code splitting</name>
+      <description>Usar dynamic imports para componentes pesados</description>
+      <rationale>Reduz bundle inicial, melhora tempo de carregamento</rationale>
+    </principle>
+
+    <principle priority="medium">
+      <name>Caching strategies</name>
+      <description>Configurar ISR/SSG para conteúdo que não muda frequentemente</description>
+      <rationale>Melhora performance e reduz carga no servidor</rationale>
+    </principle>
+  </performance>
+
+  <qualidade_codigo>
+    <convention category="naming">
+      <rule>Usar PascalCase para componentes, camelCase para funções</rule>
+      <examples>
+        <good>Button, UserProfile, formatDate</good>
+        <bad>button, user_profile, format_date</bad>
+      </examples>
+    </convention>
+
+    <convention category="imports">
+      <rule>Organizar imports: React, bibliotecas externas, utilitários, componentes locais</rule>
+      <example>
+        import React from 'react';
+        import { useState } from 'react';
+        import { Button } from '@/components/ui/button';
+        import { formatDate } from '@/lib/utils';
+      </example>
+    </convention>
+  </qualidade_codigo>
+
+  <common_pitfalls>
+    <pitfall>
+      <description>Usar useEffect desnecessariamente em Server Components</description>
+      <why_problematic>Server Components não têm acesso ao DOM ou estado do cliente</why_problematic>
+      <correct_approach>Executar lógica no servidor ou usar Client Components quando necessário</correct_approach>
+    </pitfall>
+
+    <pitfall>
+      <description>Não configurar corretamente o metadata</description>
+      <why_problematic>Impacta SEO e compartilhamento social</why_problematic>
+      <correct_approach>Usar generateMetadata() e configurar Open Graph tags</correct_approach>
+    </pitfall>
+
+    <pitfall>
+      <description>Misturar lógica de servidor e cliente no mesmo componente</description>
+      <why_problematic>Dificulta manutenção e pode causar erros de hidratação</why_problematic>
+      <correct_approach>Separar responsabilidades claramente entre Server e Client Components</correct_approach>
+    </pitfall>
+  </common_pitfalls>
+
+  <quality_checklist>
+    <category name="performance">
+      <item>Lighthouse score acima de 90</item>
+      <item>Core Web Vitals atendidos</item>
+      <item>Bundle size otimizado</item>
+    </category>
+    <category name="qualidade">
+      <item>TypeScript sem erros</item>
+      <item>ESLint passando</item>
+      <item>Testes com cobertura adequada</item>
+    </category>
+    <category name="seo">
+      <item>Meta tags configuradas</item>
+      <item>URLs amigáveis</item>
+      <item>Sitemap gerado</item>
+    </category>
+  </quality_checklist>
+</best_practices>

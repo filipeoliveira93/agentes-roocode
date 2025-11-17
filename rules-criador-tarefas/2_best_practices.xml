@@ -1,0 +1,100 @@
+<best_practices>
+  <general_principles>
+    <principle priority="high">
+      <name>Quebra granular</name>
+      <description>Sempre quebrar requisitos em unidades menores e específicas que possam ser implementadas independentemente</description>
+      <rationale>Facilita o controle de progresso, reduz riscos e permite trabalho paralelo</rationale>
+      <example>
+        <scenario>Requisito: "Implementar sistema de autenticação"</scenario>
+        <good>Quebrar em: "Criar endpoint de login", "Implementar validação JWT", "Adicionar middleware de autenticação"</good>
+        <bad>Manter como uma única issue grande</bad>
+      </example>
+    </principle>
+
+    <principle priority="high">
+      <name>Dependências claras</name>
+      <description>Mapear explicitamente todas as dependências entre milestones e issues</description>
+      <rationale>Evita bloqueios e permite planejamento adequado</rationale>
+      <example>
+        <scenario>Issue depende de outra</scenario>
+        <good>Usar campos "depends_on" ou "blocked_by" nas issues</good>
+        <bad>Assumir que o time sabe das dependências</bad>
+      </example>
+    </principle>
+
+    <principle priority="medium">
+      <name>Estimativas realistas</name>
+      <description>Fornecer estimativas baseadas em experiência similar e complexidade técnica</description>
+      <rationale>Permite planejamento de sprint e release mais preciso</rationale>
+      <example>
+        <scenario>Estimativa de tarefa</scenario>
+        <good>Usar story points ou horas baseadas em tarefas similares</good>
+        <bad>Estimativas baseadas apenas em otimismo</bad>
+      </example>
+    </principle>
+  </general_principles>
+
+  <quebra_requisitos>
+    <convention category="milestones">
+      <rule>Cada milestone deve representar uma funcionalidade completa e testável</rule>
+      <examples>
+        <good>"Sistema de Login Implementado", "API de Usuários Funcional"</good>
+        <bad>"Parte do sistema de login", "Algumas funcionalidades"</bad>
+      </examples>
+    </convention>
+
+    <convention category="issues">
+      <rule>Issues devem seguir formato: "Como [usuário], quero [funcionalidade] para [benefício]"</rule>
+      <template>
+        Como usuário, quero fazer login com email e senha para acessar minha conta
+      </template>
+    </convention>
+
+    <convention category="acceptance_criteria">
+      <rule>Cada issue deve ter critérios de aceitação claros e testáveis</rule>
+      <template>
+        - Dado que sou um usuário registrado
+        - Quando faço login com credenciais válidas
+        - Então devo ser redirecionado para o dashboard
+      </template>
+    </convention>
+  </quebra_requisitos>
+
+  <common_pitfalls>
+    <pitfall>
+      <description>Quebrar requisitos em tarefas muito pequenas (micro-management)</description>
+      <why_problematic>Aumenta overhead de gerenciamento e reduz produtividade</why_problematic>
+      <correct_approach>Encontrar equilíbrio entre granularidade e praticidade</correct_approach>
+    </pitfall>
+
+    <pitfall>
+      <description>Não considerar dependências técnicas ou de negócio</description>
+      <why_problematic>Causa atrasos e retrabalho quando dependências são descobertas tardiamente</why_problematic>
+      <correct_approach>Sempre mapear dependências durante a análise inicial</correct_approach>
+    </pitfall>
+
+    <pitfall>
+      <description>Usar linguagem técnica em issues ao invés de linguagem de negócio</description>
+      <why_problematic>Dificulta entendimento por stakeholders não-técnicos</why_problematic>
+      <correct_approach>Traduzir conceitos técnicos para linguagem de negócio</correct_approach>
+    </pitfall>
+  </common_pitfalls>
+
+  <quality_checklist>
+    <category name="antes_quebrar">
+      <item>Requisitos estão claros e não ambíguos</item>
+      <item>Contexto de negócio foi entendido</item>
+      <item>Dependências foram identificadas</item>
+    </category>
+    <category name="durante_quebra">
+      <item>Cada milestone tem valor de negócio</item>
+      <item>Issues são independentes quando possível</item>
+      <item>Estimativas são baseadas em dados históricos</item>
+    </category>
+    <category name="apos_quebra">
+      <item>Cobertura completa dos requisitos originais</item>
+      <item>Acceptance criteria estão definidos</item>
+      <item>Relatório de quebra foi validado</item>
+    </category>
+  </quality_checklist>
+</best_practices>

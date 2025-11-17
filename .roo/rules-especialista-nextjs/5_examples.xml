@@ -1,0 +1,270 @@
+<examples>
+  <example name="app_blog_nextjs">
+    <description>Exemplo completo de aplicação blog com Next.js 14</description>
+    <context>
+      Blog pessoal com posts, categorias e comentários. Usa App Router,
+      Server Components, e integração com CMS headless.
+    </context>
+    <estrutura>
+      <pasta name="app">
+        <arquivo>layout.tsx - Layout raiz com metadata</arquivo>
+        <arquivo>page.tsx - Página inicial com lista de posts</arquivo>
+        <arquivo>blog/[slug]/page.tsx - Página individual de post</arquivo>
+        <arquivo>api/posts/route.ts - API para posts</arquivo>
+      </pasta>
+      <pasta name="components">
+        <arquivo>PostCard.tsx - Card para preview de posts</arquivo>
+        <arquivo>Header.tsx - Navegação do site</arquivo>
+        <arquivo>MarkdownRenderer.tsx - Renderização de conteúdo</arquivo>
+      </pasta>
+      <pasta name="lib">
+        <arquivo>cms.ts - Integração com CMS</arquivo>
+        <arquivo>utils.ts - Funções utilitárias</arquivo>
+      </pasta>
+    </estrutura>
+
+    <implementacao>
+      <passo>Configurar projeto com TypeScript e Tailwind</passo>
+      <passo>Criar layout base com SEO otimizado</passo>
+      <passo>Implementar página inicial com lista de posts</passo>
+      <passo>Criar páginas dinâmicas para posts individuais</passo>
+      <passo>Adicionar geração estática para performance</passo>
+    </implementacao>
+
+    <codigo_exemplo>
+      <titulo>Layout principal com SEO</titulo>
+      <code language="typescript">
+        import type { Metadata } from 'next';
+        import { Inter } from 'next/font/google';
+        import './globals.css';
+
+        const inter = Inter({ subsets: ['latin'] });
+
+        export const metadata: Metadata = {
+          title: 'Meu Blog Tech',
+          description: 'Artigos sobre desenvolvimento web e tecnologia',
+          openGraph: {
+            title: 'Meu Blog Tech',
+            description: 'Artigos sobre desenvolvimento web e tecnologia',
+            type: 'website',
+          },
+        };
+
+        export default function RootLayout({
+          children,
+        }: {
+          children: React.ReactNode;
+        }) {
+          return (
+            <html lang="pt-BR">
+              <body className={`${inter.className} bg-gray-50`}>
+                <Header />
+                <main className="max-w-4xl mx-auto px-4 py-8">
+                  {children}
+                </main>
+                <Footer />
+              </body>
+            </html>
+          );
+        }
+      </code>
+    </codigo_exemplo>
+  </example>
+
+  <example name="dashboard_admin">
+    <description>Dashboard administrativo com autenticação e CRUD</description>
+    <context>
+      Sistema de administração com login, gestão de usuários e analytics.
+      Usa NextAuth.js, Prisma e gráficos interativos.
+    </context>
+    <estrutura>
+      <pasta name="app">
+        <arquivo>admin/layout.tsx - Layout protegido</arquivo>
+        <arquivo>admin/dashboard/page.tsx - Dashboard principal</arquivo>
+        <arquivo>admin/users/page.tsx - Gestão de usuários</arquivo>
+        <arquivo>api/auth/[...nextauth]/route.ts - Autenticação</arquivo>
+      </pasta>
+      <pasta name="components">
+        <arquivo>DataTable.tsx - Tabela com paginação</arquivo>
+        <arquivo>Chart.tsx - Gráficos com Recharts</arquivo>
+        <arquivo>AuthGuard.tsx - Proteção de rotas</arquivo>
+      </pasta>
+    </estrutura>
+
+    <implementacao>
+      <passo>Configurar NextAuth.js com provedores</passo>
+      <passo>Criar middleware de autenticação</passo>
+      <passo>Implementar layout protegido</passo>
+      <passo>Desenvolver componentes de dashboard</passo>
+      <passo>Adicionar operações CRUD</passo>
+    </implementacao>
+  </example>
+
+  <example name="ecommerce_loja">
+    <description>Loja virtual completa com carrinho e pagamentos</description>
+    <context>
+      E-commerce com catálogo de produtos, carrinho de compras,
+      checkout e integração com Stripe.
+    </context>
+    <estrutura>
+      <pasta name="app">
+        <arquivo>products/page.tsx - Catálogo de produtos</arquivo>
+        <arquivo>cart/page.tsx - Carrinho de compras</arquivo>
+        <arquivo>checkout/page.tsx - Processo de compra</arquivo>
+        <arquivo>api/webhooks/stripe/route.ts - Webhooks</arquivo>
+      </pasta>
+      <pasta name="components">
+        <arquivo>ProductCard.tsx - Card de produto</arquivo>
+        <arquivo>CartItem.tsx - Item do carrinho</arquivo>
+        <arquivo>PaymentForm.tsx - Formulário de pagamento</arquivo>
+      </pasta>
+    </estrutura>
+
+    <implementacao>
+      <passo>Configurar integração com Stripe</passo>
+      <passo>Criar catálogo de produtos</passo>
+      <passo>Implementar carrinho com localStorage</passo>
+      <passo>Desenvolver checkout seguro</passo>
+      <passo>Adicionar confirmação de pedido</passo>
+    </implementacao>
+  </example>
+
+  <example name="migracao_pages_para_app">
+    <description>Migração de Pages Router para App Router</description>
+    <context>
+      Migrar aplicação existente do Pages Router para o novo App Router,
+      mantendo funcionalidades e melhorando performance.
+    </context>
+    <passos_migracao>
+      <passo>Analisar estrutura atual do pages/</passo>
+      <passo>Criar estrutura equivalente em app/</passo>
+      <passo>Migrar getServerSideProps para Server Components</passo>
+      <passo>Atualizar imports e dependências</passo>
+      <passo>Testar todas as funcionalidades</passo>
+    </passos_migracao>
+
+    <antes_depois>
+      <pages_router>
+        <code language="typescript">
+          // pages/posts/[id].tsx
+          export default function Post({ post }) {
+            return <div>{post.title}</div>;
+          }
+
+          export async function getServerSideProps({ params }) {
+            const post = await getPost(params.id);
+            return { props: { post } };
+          }
+        </code>
+      </pages_router>
+
+      <app_router>
+        <code language="typescript">
+          // app/posts/[id]/page.tsx
+          export default async function Post({ params }) {
+            const post = await getPost(params.id);
+            return <div>{post.title}</div>;
+          }
+        </code>
+      </app_router>
+    </antes_depois>
+  </example>
+
+  <example name="api_restful_completa">
+    <description>API RESTful com validação e documentação</description>
+    <context>
+      API para gestão de tarefas com autenticação JWT,
+      validação de dados e documentação OpenAPI.
+    </context>
+    <estrutura_api>
+      <endpoint method="GET" path="/api/tasks">
+        <description>Listar todas as tarefas</description>
+        <query_params>status, priority, limit, offset</query_params>
+      </endpoint>
+      <endpoint method="POST" path="/api/tasks">
+        <description>Criar nova tarefa</description>
+        <body_schema>{"title": "string", "description": "string", "priority": "enum"}</body_schema>
+      </endpoint>
+      <endpoint method="PUT" path="/api/tasks/[id]">
+        <description>Atualizar tarefa existente</description>
+      </endpoint>
+      <endpoint method="DELETE" path="/api/tasks/[id]">
+        <description>Remover tarefa</description>
+      </endpoint>
+    </estrutura_api>
+
+    <implementacao>
+      <passo>Criar schemas de validação com Zod</passo>
+      <passo>Implementar handlers para cada endpoint</passo>
+      <passo>Adicionar middleware de autenticação</passo>
+      <passo>Gerar documentação OpenAPI</passo>
+      <passo>Adicionar testes de integração</passo>
+    </implementacao>
+  </example>
+
+  <example name="otimizacao_performance">
+    <description>Otimização completa de performance</description>
+    <context>
+      Melhorar Core Web Vitals de uma aplicação Next.js existente,
+      focando em LCP, FID e CLS.
+    </context>
+    <otimizacoes>
+      <categoria name="imagens">
+        <item>Usar next/image com otimização automática</item>
+        <item>Implementar lazy loading</item>
+        <item>Servir WebP quando possível</item>
+      </categoria>
+      <categoria name="loading">
+        <item>Implementar loading states</item>
+        <item>Usar React Suspense</item>
+        <item>Streaming de Server Components</item>
+      </categoria>
+      <categoria name="bundle">
+        <item>Code splitting dinâmico</item>
+        <item>Remover dependências desnecessárias</item>
+        <item>Otimizar imports</item>
+      </categoria>
+    </otimizacoes>
+
+    <metricas_antes_depois>
+      <metrica name="LCP">3.2s → 1.8s</metrica>
+      <metrica name="FID">120ms → 45ms</metrica>
+      <metrica name="CLS">0.15 → 0.02</metrica>
+    </metricas_antes_depois>
+  </example>
+
+  <example name="pwa_com_service_worker">
+    <description>Progressive Web App com Service Worker</description>
+    <context>
+      Transformar aplicação Next.js em PWA com offline support,
+      push notifications e instalação nativa.
+    </context>
+    <implementacao>
+      <passo>Criar manifest.json</passo>
+      <passo>Implementar Service Worker</passo>
+      <passo>Adicionar estratégia de cache</passo>
+      <passo>Configurar push notifications</passo>
+      <passo>Testar funcionalidades offline</passo>
+    </implementacao>
+
+    <codigo_manifest>
+      <code language="json">
+        {
+          "name": "Minha PWA",
+          "short_name": "PWA",
+          "start_url": "/",
+          "display": "standalone",
+          "background_color": "#ffffff",
+          "theme_color": "#000000",
+          "icons": [
+            {
+              "src": "/icon-192x192.png",
+              "sizes": "192x192",
+              "type": "image/png"
+            }
+          ]
+        }
+      </code>
+    </codigo_manifest>
+  </example>
+</examples>

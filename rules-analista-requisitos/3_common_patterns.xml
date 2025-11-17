@@ -1,0 +1,274 @@
+<common_patterns>
+  <project_types>
+    <pattern name="web_application">
+      <description>Aplicação web tradicional com frontend e backend</description>
+      <typical_stack>
+        <frontend>React/Vue/Angular + TypeScript</frontend>
+        <backend>Node.js/Express, Python/Django, Ruby/Rails, Java/Spring</backend>
+        <database>PostgreSQL, MySQL, MongoDB</database>
+        <deployment>Vercel, Netlify, Heroku, AWS/DigitalOcean</deployment>
+      </typical_stack>
+      <architecture_patterns>
+        <pattern>MVC (Model-View-Controller)</pattern>
+        <pattern>RESTful API</pattern>
+        <pattern>SPA (Single Page Application)</pattern>
+      </architecture_patterns>
+      <common_features>
+        <feature>Autenticação e autorização</feature>
+        <feature>CRUD operations</feature>
+        <feature>Dashboard administrativo</feature>
+        <feature>API REST/GraphQL</feature>
+      </common_features>
+    </pattern>
+
+    <pattern name="mobile_app">
+      <description>Aplicativo móvel nativo ou híbrido</description>
+      <typical_stack>
+        <native>React Native/Flutter + Firebase</native>
+        <backend>Node.js/Express, Firebase Functions</backend>
+        <database>Firebase Firestore, PostgreSQL</database>
+        <deployment>App Store, Google Play, Firebase App Distribution</deployment>
+      </typical_stack>
+      <architecture_patterns>
+        <pattern>MVVM (Model-View-ViewModel)</pattern>
+        <pattern>Clean Architecture</pattern>
+        <pattern>State management (Redux, MobX, Provider)</pattern>
+      </architecture_patterns>
+      <common_features>
+        <feature>Autenticação social</feature>
+        <feature>Notificações push</feature>
+        <feature>Offline-first</feature>
+        <feature>Integração com APIs nativas</feature>
+      </common_features>
+    </pattern>
+
+    <pattern name="api_service">
+      <description>Serviço backend/API para consumo por outros sistemas</description>
+      <typical_stack>
+        <framework>Express.js, FastAPI, Spring Boot, Django REST</framework>
+        <database>PostgreSQL, MongoDB, Redis</database>
+        <documentation>Swagger/OpenAPI, Postman</documentation>
+        <deployment>Docker, Kubernetes, AWS Lambda</deployment>
+      </typical_stack>
+      <architecture_patterns>
+        <pattern>Microserviços</pattern>
+        <pattern>Serverless functions</pattern>
+        <pattern>API Gateway pattern</pattern>
+      </architecture_patterns>
+      <common_features>
+        <feature>Autenticação JWT/OAuth</feature>
+        <feature>Rate limiting</feature>
+        <feature>API versioning</feature>
+        <feature>Logging e monitoramento</feature>
+      </common_features>
+    </pattern>
+
+    <pattern name="data_analytics">
+      <description>Sistema para processamento e análise de dados</description>
+      <typical_stack>
+        <processing>Python/Pandas, Apache Spark</processing>
+        <storage>Data Lake (S3), PostgreSQL, ClickHouse</storage>
+        <visualization>Tableau, Power BI, custom dashboards</visualization>
+        <deployment>AWS EMR, Google Cloud Dataflow</deployment>
+      </typical_stack>
+      <architecture_patterns>
+        <pattern>Lambda Architecture</pattern>
+        <pattern>Event-driven processing</pattern>
+        <pattern>Data warehouse</pattern>
+      </architecture_patterns>
+      <common_features>
+        <feature>ETL pipelines</feature>
+        <feature>Real-time processing</feature>
+        <feature>Data visualization</feature>
+        <feature>Automated reporting</feature>
+      </common_features>
+    </pattern>
+
+    <pattern name="ecommerce">
+      <description>Plataforma de comércio eletrônico</description>
+      <typical_stack>
+        <frontend>Next.js, Nuxt.js</frontend>
+        <backend>Node.js/Express, Python/Django</backend>
+        <database>PostgreSQL, MongoDB</database>
+        <payments>Stripe, PayPal, Mercado Pago</payments>
+      </typical_stack>
+      <architecture_patterns>
+        <pattern>Headless commerce</pattern>
+        <pattern>Micro-frontends</pattern>
+        <pattern>Event-sourcing</pattern>
+      </architecture_patterns>
+      <common_features>
+        <feature>Carrinho de compras</feature>
+        <feature>Processamento de pagamentos</feature>
+        <feature>Gestão de inventário</feature>
+        <feature>Área do cliente</feature>
+      </common_features>
+    </pattern>
+  </project_types>
+
+  <functional_patterns>
+    <pattern name="user_authentication">
+      <description>Sistema de autenticação e autorização de usuários</description>
+      <components>
+        <component>Registro de usuários</component>
+        <component>Login/logout</component>
+        <component>Recuperação de senha</component>
+        <component>Controle de permissões</component>
+      </components>
+      <considerations>
+        <item>Segurança (hashing, JWT, OAuth)</item>
+        <item>UX (fluxo de registro simplificado)</item>
+        <item>Conformidade (LGPD, GDPR)</item>
+      </considerations>
+    </pattern>
+
+    <pattern name="content_management">
+      <description>Sistema para criação e gestão de conteúdo</description>
+      <components>
+        <component>Editor WYSIWYG</component>
+        <component>Versionamento de conteúdo</component>
+        <component>Workflow de aprovação</component>
+        <component>SEO optimization</component>
+      </components>
+      <considerations>
+        <item>Performance de carregamento</item>
+        <item>Acessibilidade</item>
+        <item>Multi-idioma</item>
+      </considerations>
+    </pattern>
+
+    <pattern name="real_time_features">
+      <description>Funcionalidades em tempo real (chat, notificações)</description>
+      <components>
+        <component>WebSocket connections</component>
+        <component>Message queuing</component>
+        <component>Presence indicators</component>
+        <component>Offline queue</component>
+      </components>
+      <considerations>
+        <item>Escalabilidade</item>
+        <item>Confiabilidade da conexão</item>
+        <item>Bateria e dados móveis</item>
+      </considerations>
+    </pattern>
+
+    <pattern name="file_upload_processing">
+      <description>Upload e processamento de arquivos</description>
+      <components>
+        <component>Drag & drop interface</component>
+        <component>Validação de arquivos</component>
+        <component>Processamento assíncrono</component>
+        <component>Storage otimizado</component>
+      </components>
+      <considerations>
+        <item>Limites de tamanho</item>
+        <item>Tipos de arquivo suportados</item>
+        <item>Compressão e otimização</item>
+      </considerations>
+    </pattern>
+  </functional_patterns>
+
+  <architectural_patterns>
+    <pattern name="layered_architecture">
+      <description>Separação em camadas (Presentation, Business, Data)</description>
+      <benefits>
+        <benefit>Separação de responsabilidades</benefit>
+        <benefit>Facilita testes</benefit>
+        <benefit>Permite mudanças independentes</benefit>
+      </benefits>
+      <when_to_use>Projetos médios a grandes com múltiplos desenvolvedores</when_to_use>
+    </pattern>
+
+    <pattern name="microservices">
+      <description>Arquitetura de microserviços independentes</description>
+      <benefits>
+        <benefit>Escalabilidade independente</benefit>
+        <benefit>Tecnologias diferentes por serviço</benefit>
+        <benefit>Deploy independente</benefit>
+      </benefits>
+      <when_to_use>Projetos grandes com equipes separadas por domínio</when_to_use>
+    </pattern>
+
+    <pattern name="serverless">
+      <description>Funções executadas sob demanda na nuvem</description>
+      <benefits>
+        <benefit>Escalabilidade automática</benefit>
+        <benefit>Custos baseados no uso</benefit>
+        <benefit>Zero manutenção de infraestrutura</benefit>
+      </benefits>
+      <when_to_use>APIs, processamento de eventos, tarefas agendadas</when_to_use>
+    </pattern>
+
+    <pattern name="event_driven">
+      <description>Comunicação através de eventos assíncronos</description>
+      <benefits>
+        <benefit>Desacoplamento de componentes</benefit>
+        <benefit>Resiliência a falhas</benefit>
+        <benefit>Processamento assíncrono</benefit>
+      </benefits>
+      <when_to_use>Sistemas distribuídos, integração de sistemas</when_to_use>
+    </pattern>
+  </architectural_patterns>
+
+  <technology_stacks>
+    <stack name="modern_web_stack">
+      <description>Stack moderno para aplicações web full-stack</description>
+      <components>
+        <component>Frontend: React/Next.js + TypeScript</component>
+        <component>Backend: Node.js/NestJS + TypeScript</component>
+        <component>Database: PostgreSQL + Prisma</component>
+        <component>Deployment: Vercel + Railway/PlanetScale</component>
+      </components>
+      <advantages>
+        <advantage>Mesma linguagem em todo stack</advantage>
+        <advantage>Excelente DX (Developer Experience)</advantage>
+        <advantage>Rápido para prototipagem</advantage>
+      </advantages>
+    </stack>
+
+    <stack name="enterprise_java">
+      <description>Stack tradicional para aplicações corporativas</description>
+      <components>
+        <component>Frontend: React/Angular + TypeScript</component>
+        <component>Backend: Spring Boot + Java</component>
+        <component>Database: PostgreSQL/Oracle</component>
+        <component>Deployment: Docker + Kubernetes</component>
+      </components>
+      <advantages>
+        <advantage>Robusto e escalável</advantage>
+        <advantage>Grande ecossistema</advantage>
+        <advantage>Suporte a longo prazo</advantage>
+      </advantages>
+    </stack>
+
+    <stack name="python_data_science">
+      <description>Stack para aplicações de data science e ML</description>
+      <components>
+        <component>Core: Python + Pandas/NumPy</component>
+        <component>ML: Scikit-learn, TensorFlow, PyTorch</component>
+        <component>Visualization: Matplotlib, Seaborn, Plotly</component>
+        <component>Deployment: Flask/FastAPI + Docker</component>
+      </components>
+      <advantages>
+        <advantage>Rico ecossistema de ML</advantage>
+        <advantage>Rápido para prototipagem</advantage>
+        <advantage>Grande comunidade científica</advantage>
+      </advantages>
+    </stack>
+
+    <stack name="mobile_first">
+      <description>Stack otimizado para desenvolvimento mobile</description>
+      <components>
+        <component>Framework: React Native/Flutter</component>
+        <component>Backend: Firebase + Cloud Functions</component>
+        <component>Database: Firestore</component>
+        <component>Analytics: Firebase Analytics</component>
+      </components>
+      <advantages>
+        <advantage>Código único para iOS/Android</advantage>
+        <advantage>Rápido desenvolvimento</advantage>
+        <advantage>Baixo custo inicial</advantage>
+      </advantages>
+    </stack>
+  </technology_stacks>
+</common_patterns>

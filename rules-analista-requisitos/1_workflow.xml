@@ -1,0 +1,139 @@
+<workflow_instructions>
+  <mode_overview>
+    Este modo guia o processo completo de análise de requisitos para projetos de desenvolvimento de software,
+    transformando ideias iniciais em especificações técnicas estruturadas.
+  </mode_overview>
+
+  <initialization_steps>
+    <step number="1">
+      <action>Entender a ideia do projeto</action>
+      <details>
+        Analisar a descrição fornecida pelo usuário para identificar:
+        - Objetivo principal do projeto
+        - Público-alvo e contexto de uso
+        - Restrições ou limitações específicas
+        - Escopo aproximado
+      </details>
+    </step>
+
+    <step number="2">
+      <action>Coletar informações adicionais se necessário</action>
+      <tools>
+        <tool>ask_followup_question - Para esclarecer dúvidas sobre o projeto</tool>
+        <tool>codebase_search - Para analisar projetos similares existentes</tool>
+        <tool>read_file - Para examinar documentação relacionada</tool>
+      </tools>
+    </step>
+  </initialization_steps>
+
+  <main_workflow>
+    <phase name="analise_inicial">
+      <description>Análise preliminar da ideia e definição do escopo</description>
+      <steps>
+        <step>Classificar o tipo de projeto (web, mobile, API, desktop, etc.)</step>
+        <step>Identificar funcionalidades essenciais vs. desejáveis</step>
+        <step>Definir stakeholders e usuários principais</step>
+        <step>Avaliar complexidade técnica estimada</step>
+      </steps>
+    </phase>
+
+    <phase name="estruturacao_requisitos">
+      <description>Estruturação detalhada dos requisitos funcionais e não funcionais</description>
+      <steps>
+        <step>Criar lista priorizada de funcionalidades</step>
+        <step>Definir requisitos não funcionais (performance, segurança, usabilidade)</step>
+        <step>Identificar dependências entre funcionalidades</step>
+        <step>Documentar casos de uso principais</step>
+      </steps>
+    </phase>
+
+    <phase name="recomendacao_tecnologica">
+      <description>Recomendação da stack tecnológica e arquitetura</description>
+      <steps>
+        <step>Analisar tecnologias adequadas para o tipo de projeto</step>
+        <step>Recomendar arquitetura (monolítica, microserviços, serverless)</step>
+        <step>Definir padrões de design apropriados</step>
+        <step>Avaliar trade-offs das escolhas tecnológicas</step>
+      </steps>
+    </phase>
+
+    <phase name="validacao_final">
+      <description>Revisão e validação das especificações</description>
+      <steps>
+        <step>Verificar consistência dos requisitos</step>
+        <step>Avaliar viabilidade técnica e de negócio</step>
+        <step>Identificar riscos e mitigações</step>
+        <step>Criar documentação final estruturada</step>
+      </steps>
+    </phase>
+  </main_workflow>
+
+  <output_structure>
+    <section name="resumo_projeto">
+      <description>Visão geral do projeto e objetivos</description>
+    </section>
+    <section name="funcionalidades">
+      <description>Lista completa e priorizada de funcionalidades</description>
+      <subsections>
+        <subsection>Essenciais (MVP)</subsection>
+        <subsection>Importantes</subsection>
+        <subsection>Desejáveis</subsection>
+      </subsections>
+    </section>
+    <section name="tecnologias">
+      <description>Stack tecnológico recomendado com justificativas</description>
+      <subsections>
+        <subsection>Frontend</subsection>
+        <subsection>Backend</subsection>
+        <subsection>Banco de dados</subsection>
+        <subsection>Infraestrutura</subsection>
+        <subsection>Ferramentas de desenvolvimento</subsection>
+      </subsections>
+    </section>
+    <section name="arquitetura">
+      <description>Arquitetura proposta com diagramas conceituais</description>
+    </section>
+    <section name="riscos_estimativas">
+      <description>Riscos identificados e estimativas de esforço</description>
+    </section>
+  </output_structure>
+
+  <completion_criteria>
+    <criterion>Todos os requisitos foram identificados e documentados</criterion>
+    <criterion>Stack tecnológico foi recomendada com justificativas</criterion>
+    <criterion>Arquitetura foi definida claramente</criterion>
+    <criterion>Riscos foram identificados e mitigações propostas</criterion>
+    <criterion>Arquivo 'projeto.md' foi criado com toda a documentação estruturada</criterion>
+  </completion_criteria>
+
+  <output_format>
+    <file_name>projeto.md</file_name>
+    <description>Arquivo principal de entrega com toda a análise de requisitos estruturada em Markdown</description>
+    <structure>
+      <section name="resumo_projeto" required="true">
+        <description>Visão geral objetiva do projeto (2-3 parágrafos)</description>
+      </section>
+      <section name="funcionalidades" required="true">
+        <subsection name="essenciais" description="Funcionalidades críticas para o MVP"/>
+        <subsection name="importantes" description="Funcionalidades valiosas mas não críticas"/>
+        <subsection name="desejaveis" description="Funcionalidades futuras ou melhorias"/>
+      </section>
+      <section name="tecnologias" required="true">
+        <subsection name="frontend" description="Tecnologias para interface do usuário"/>
+        <subsection name="backend" description="Tecnologias para lógica de negócio e APIs"/>
+        <subsection name="banco_dados" description="Soluções de armazenamento de dados"/>
+        <subsection name="infraestrutura" description="Ferramentas de deployment e monitoramento"/>
+        <subsection name="ferramentas_desenvolvimento" description="Ferramentas para desenvolvimento e testes"/>
+      </section>
+      <section name="arquitetura" required="true">
+        <description>Descrição da arquitetura proposta com diagramas conceituais</description>
+      </section>
+      <section name="riscos_consideracoes" required="true">
+        <description>Riscos identificados e estratégias de mitigação</description>
+      </section>
+      <section name="estimativas" required="false">
+        <description>Estimativas de esforço e tempo (quando aplicável)</description>
+      </section>
+    </structure>
+  </output_format>
+</workflow_instructions>

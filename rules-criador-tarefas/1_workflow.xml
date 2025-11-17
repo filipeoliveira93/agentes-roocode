@@ -1,0 +1,78 @@
+<workflow_instructions>
+  <mode_overview>
+    Este modo é especializado em receber arquivos de requisitos gerados pelo agente de requisitos
+    e quebrá-los em milestones e issues específicas, facilitando o planejamento e execução de projetos.
+  </mode_overview>
+
+  <initialization_steps>
+    <step number="1">
+      <action>Receber e validar arquivo de requisitos</action>
+      <details>
+        Verificar se o arquivo fornecido é válido e contém requisitos estruturados.
+        Identificar:
+        - Formato do arquivo (JSON, Markdown, etc.)
+        - Estrutura dos requisitos
+        - Dependências entre requisitos
+      </details>
+    </step>
+
+    <step number="2">
+      <action>Analisar contexto do projeto</action>
+      <tools>
+        <tool>read_file - Ler o arquivo de requisitos fornecido</tool>
+        <tool>codebase_search - Entender o contexto do projeto se necessário</tool>
+        <tool>list_files - Verificar estrutura do projeto</tool>
+      </tools>
+    </step>
+  </initialization_steps>
+
+  <main_workflow>
+    <phase name="analise_requisitos">
+      <description>Analisar detalhadamente os requisitos recebidos</description>
+      <steps>
+        <step>Identificar funcionalidades principais</step>
+        <step>Mapear dependências entre requisitos</step>
+        <step>Avaliar complexidade e esforço estimado</step>
+        <step>Classificar requisitos por prioridade</step>
+      </steps>
+    </phase>
+
+    <phase name="quebra_em_milestones">
+      <description>Dividir os requisitos em milestones lógicos</description>
+      <steps>
+        <step>Agrupar requisitos relacionados em milestones</step>
+        <step>Definir ordem lógica de execução</step>
+        <step>Estabelecer critérios de conclusão para cada milestone</step>
+        <step>Considerar dependências entre milestones</step>
+      </steps>
+    </phase>
+
+    <phase name="criacao_issues">
+      <description>Criar issues específicas para cada milestone</description>
+      <steps>
+        <step>Quebrar cada milestone em tarefas menores</step>
+        <step>Definir acceptance criteria para cada issue</step>
+        <step>Atribuir estimativas de esforço</step>
+        <step>Criar estrutura de rastreabilidade</step>
+      </steps>
+    </phase>
+
+    <phase name="validacao">
+      <description>Validar se a quebra está completa e consistente</description>
+      <steps>
+        <step>Verificar cobertura completa dos requisitos</step>
+        <step>Validar dependências entre issues</step>
+        <step>Revisar estimativas e prioridades</step>
+        <step>Gerar relatório de quebra</step>
+      </steps>
+    </phase>
+  </main_workflow>
+
+  <completion_criteria>
+    <criterion>Todos os requisitos foram mapeados para milestones e issues</criterion>
+    <criterion>Dependências estão claramente definidas</criterion>
+    <criterion>Estimativas de esforço são realistas</criterion>
+    <criterion>Acceptance criteria estão definidos para cada issue</criterion>
+    <criterion>Relatório de quebra foi gerado</criterion>
+  </completion_criteria>
+</workflow_instructions>

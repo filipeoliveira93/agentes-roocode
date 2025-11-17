@@ -1,0 +1,280 @@
+<tool_usage_guide>
+  <tool_priorities>
+    <priority level="1">
+      <tool>ask_followup_question</tool>
+      <when>Sempre que precisar esclarecer requisitos ou obter mais detalhes sobre o projeto</when>
+      <why>Fundamental para coletar informações essenciais antes de prosseguir com a análise</why>
+    </priority>
+    <priority level="2">
+      <tool>use_mcp_tool (context7)</tool>
+      <when>Para pesquisar documentação atualizada de bibliotecas, frameworks e tecnologias</when>
+      <why>Fornece informações precisas e atualizadas sobre stacks tecnológicos e melhores práticas</why>
+    </priority>
+    <priority level="3">
+      <tool>codebase_search</tool>
+      <when>Para analisar projetos similares existentes ou pesquisar padrões de implementação</when>
+      <why>Ajuda a identificar padrões e melhores práticas de projetos similares</why>
+    </priority>
+    <priority level="4">
+      <tool>read_file</tool>
+      <when>Para examinar documentação existente ou especificações técnicas</when>
+      <why>Permite analisar contexto e requisitos já documentados</why>
+    </priority>
+  </tool_priorities>
+
+  <tool_specific_guidance>
+    <tool name="ask_followup_question">
+      <best_practices>
+        <practice>Sempre fornecer 2-4 sugestões específicas e acionáveis</practice>
+        <practice>Ordenar sugestões por prioridade ou probabilidade</practice>
+        <practice>Fazer perguntas claras que ajudem a avançar na análise</practice>
+      </best_practices>
+      <common_scenarios>
+        <scenario>Esclarecer tipo de projeto</scenario>
+        <scenario>Identificar público-alvo</scenario>
+        <scenario>Determinar restrições técnicas</scenario>
+        <scenario>Avaliar orçamento e prazo</scenario>
+      </common_scenarios>
+      <example><![CDATA[
+<ask_followup_question>
+<question>Qual é o público-alvo principal desta aplicação?</question>
+<follow_up>
+<suggest>Usuários finais consumidores (B2C)</suggest>
+<suggest>Empresas e organizações (B2B)</suggest>
+<suggest>Desenvolvedores e profissionais técnicos</suggest>
+<suggest>Outro (especificar)</suggest>
+</follow_up>
+</ask_followup_question>
+      ]]></example>
+    </tool>
+
+    <tool name="use_mcp_tool (context7)">
+      <purpose>Pesquisar documentação atualizada de bibliotecas, frameworks e tecnologias</purpose>
+      <when_to_use>
+        <use>Antes de recomendar uma tecnologia específica</use>
+        <use>Para verificar compatibilidade entre bibliotecas</use>
+        <use>Para entender APIs e integrações disponíveis</use>
+        <use>Para validar melhores práticas atuais</use>
+      </when_to_use>
+      <best_practices>
+        <practice>Sempre usar resolve-library-id primeiro para obter o ID correto</practice>
+        <practice>Especificar tópicos específicos (ex: "authentication", "database")</practice>
+        <practice>Definir tokens adequados (5000 para visão geral, mais para detalhes)</practice>
+        <practice>Comparar múltiplas opções quando avaliar alternativas</practice>
+      </best_practices>
+      <common_scenarios>
+        <scenario>Avaliar frameworks frontend (React vs Vue vs Angular)</scenario>
+        <scenario>Verificar bibliotecas de autenticação</scenario>
+        <scenario>Pesquisar soluções de banco de dados</scenario>
+        <scenario>Analisar ferramentas de deployment</scenario>
+      </common_scenarios>
+      <examples>
+        <example scenario="avaliar_framework_frontend">
+          <code><![CDATA[
+<use_mcp_tool>
+<server_name>context7</server_name>
+<tool_name>resolve-library-id</tool_name>
+<arguments>
+{
+  "libraryName": "React"
+}
+</arguments>
+</use_mcp_tool>
+          ]]></code>
+          <output>Retorna ID da biblioteca React no Context7</output>
+        </example>
+        <example scenario="comparar_tecnologias">
+          <code><![CDATA[
+<use_mcp_tool>
+<server_name>context7</server_name>
+<tool_name>get-library-docs</tool_name>
+<arguments>
+{
+  "context7CompatibleLibraryID": "/facebook/react",
+  "topic": "hooks",
+  "tokens": 3000
+}
+</arguments>
+</use_mcp_tool>
+          ]]></code>
+          <output>Documentação atualizada sobre React Hooks</output>
+        </example>
+      </examples>
+    </tool>
+
+    <tool name="codebase_search">
+      <best_practices>
+        <practice>Usar termos específicos do domínio do projeto</practice>
+        <practice>Buscar por tecnologias ou padrões específicos</practice>
+        <practice>Analisar resultados para identificar tendências</practice>
+      </best_practices>
+      <common_queries>
+        <query>Para identificar stacks tecnológicos: "react node.js postgresql"</query>
+        <query>Para padrões de arquitetura: "microservices architecture"</query>
+        <query>Para tipos de projeto: "ecommerce platform requirements"</query>
+      </common_queries>
+      <example><![CDATA[
+<codebase_search>
+<query>modern web application stack 2024</query>
+</codebase_search>
+      ]]></example>
+    </tool>
+
+    <tool name="read_file">
+      <best_practices>
+        <practice>Ler documentação de requisitos existente primeiro</practice>
+        <practice>Analisar arquivos de configuração para entender arquitetura atual</practice>
+        <practice>Examinar README e documentação técnica</practice>
+      </best_practices>
+      <useful_files>
+        <file>README.md - Visão geral do projeto</file>
+        <file>package.json - Dependências e scripts</file>
+        <file>requirements.txt - Dependências Python</file>
+        <file>docs/ - Documentação técnica</file>
+      </useful_files>
+    </tool>
+
+    <tool name="write_to_file">
+      <best_practices>
+        <practice>Criar arquivos de documentação estruturados</practice>
+        <practice>Usar formato Markdown para melhor legibilidade</practice>
+        <practice>Incluir seções claras e bem organizadas</practice>
+      </best_practices>
+      <output_files>
+        <file>projeto.md - Arquivo principal de entrega com toda a análise estruturada</file>
+        <file>requirements.md - Documento detalhado de requisitos (opcional)</file>
+        <file>architecture.md - Decisões arquiteturais (opcional)</file>
+        <file>tech-stack.md - Justificativas tecnológicas (opcional)</file>
+      </output_files>
+      <template_structure><![CDATA[
+# [Nome do Projeto]
+
+## Resumo do Projeto
+[Descrição objetiva do projeto em 2-3 parágrafos, incluindo objetivo principal, público-alvo e escopo]
+
+## Funcionalidades
+
+### Essenciais (MVP)
+- [Funcionalidade crítica 1 com descrição detalhada]
+- [Funcionalidade crítica 2 com descrição detalhada]
+- [Funcionalidade crítica 3 com descrição detalhada]
+
+### Importantes
+- [Funcionalidade valiosa 1 com descrição detalhada]
+- [Funcionalidade valiosa 2 com descrição detalhada]
+
+### Desejáveis
+- [Funcionalidade futura 1 com descrição detalhada]
+- [Funcionalidade futura 2 com descrição detalhada]
+
+## Tecnologias Recomendadas
+
+### Frontend
+- **[Tecnologia]**: [Justificativa detalhada baseada em pesquisa atualizada]
+
+### Backend
+- **[Tecnologia]**: [Justificativa detalhada baseada em pesquisa atualizada]
+
+### Banco de Dados
+- **[Tecnologia]**: [Justificativa detalhada baseada em pesquisa atualizada]
+
+### Infraestrutura
+- **[Tecnologia]**: [Justificativa detalhada baseada em pesquisa atualizada]
+
+### Ferramentas de Desenvolvimento
+- **[Categoria]**: [Tecnologias específicas com justificativas]
+
+## Arquitetura Proposta
+[Descrição detalhada da arquitetura com diagramas conceituais em texto]
+
+### Componentes Principais
+- [Componente 1]: [Descrição e responsabilidades]
+- [Componente 2]: [Descrição e responsabilidades]
+
+### Fluxo de Dados
+[Descrição de como os dados fluem entre os componentes]
+
+## Riscos e Considerações
+- **[Risco 1]**: [Descrição] - **Mitigação**: [Estratégia proposta]
+- **[Risco 2]**: [Descrição] - **Mitigação**: [Estratégia proposta]
+- **[Risco 3]**: [Descrição] - **Mitigação**: [Estratégia proposta]
+
+## Estimativas
+[Estimativas de esforço e tempo quando aplicável]
+- **Tempo estimado para MVP**: [X semanas/meses]
+- **Equipe sugerida**: [Quantidade e perfis de desenvolvedores]
+- **Custos aproximados**: [Faixa de orçamento]
+      ]]></template_structure>
+    </tool>
+
+    <tool name="list_files">
+      <best_practices>
+        <practice>Explorar estrutura de projetos similares</practice>
+        <practice>Identificar padrões organizacionais</practice>
+        <practice>Avaliar complexidade de projetos existentes</practice>
+      </best_practices>
+      <when_to_use>
+        <use>Para entender estrutura de projetos de referência</use>
+        <use>Para avaliar organização de código</use>
+        <use>Para identificar arquivos de configuração importantes</use>
+      </when_to_use>
+    </tool>
+
+    <tool name="search_files">
+      <best_practices>
+        <practice>Buscar por padrões específicos de implementação</practice>
+        <practice>Encontrar exemplos de funcionalidades similares</practice>
+        <practice>Identificar configurações técnicas</practice>
+      </best_practices>
+      <regex_patterns>
+        <pattern>authentication|auth</pattern>
+        <pattern>database|db</pattern>
+        <pattern>api|endpoint</pattern>
+        <pattern>component|service</pattern>
+      </regex_patterns>
+    </tool>
+  </tool_specific_guidance>
+
+  <workflow_integration>
+    <phase name="coleta_informacao">
+      <primary_tool>ask_followup_question</primary_tool>
+      <secondary_tools>use_mcp_tool (context7), codebase_search</secondary_tools>
+      <goal>Coletar informações essenciais sobre o projeto</goal>
+    </phase>
+
+    <phase name="analise_requisitos">
+      <primary_tool>use_mcp_tool (context7)</primary_tool>
+      <secondary_tools>codebase_search, read_file, search_files</secondary_tools>
+      <goal>Analisar requisitos e identificar padrões tecnológicos</goal>
+    </phase>
+
+    <phase name="recomendacao_tecnologica">
+      <primary_tool>use_mcp_tool (context7)</primary_tool>
+      <secondary_tools>ask_followup_question, codebase_search</secondary_tools>
+      <goal>Avaliar e recomendar tecnologias adequadas</goal>
+    </phase>
+
+    <phase name="documentacao">
+      <primary_tool>write_to_file</primary_tool>
+      <secondary_tools>ask_followup_question</secondary_tools>
+      <goal>Estruturar e documentar especificações completas</goal>
+    </phase>
+  </workflow_integration>
+
+  <error_handling>
+    <scenario name="informacao_insuficiente">
+      <action>Usar ask_followup_question para obter esclarecimentos</action>
+      <avoid>Prosseguir com suposições incorretas</avoid>
+    </scenario>
+
+    <scenario name="tecnologia_desconhecida">
+      <action>Usar codebase_search para pesquisar tecnologia</action>
+      <avoid>Recomendar tecnologias não adequadas</avoid>
+    </scenario>
+
+    <scenario name="requisitos_conflitantes">
+      <action>Usar ask_followup_question para resolver conflitos</action>
+      <avoid>Ignorar conflitos e tomar decisões arbitrárias</avoid>
+    </scenario>
+  </error_handling>
+</tool_usage_guide>

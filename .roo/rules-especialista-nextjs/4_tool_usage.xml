@@ -1,0 +1,250 @@
+<tool_usage_guide>
+  <tool_priorities>
+    <priority level="1">
+      <tool>codebase_search</tool>
+      <when>Sempre usar primeiro para entender estrutura existente do projeto Next.js</when>
+      <why>Identifica padrões, componentes e configurações já implementadas</why>
+    </priority>
+    <priority level="2">
+      <tool>read_file</tool>
+      <when>Para examinar arquivos específicos de configuração e componentes</when>
+      <why>Entende implementações detalhadas e dependências</why>
+    </priority>
+    <priority level="3">
+      <tool>list_files</tool>
+      <when>Para mapear estrutura de diretórios do projeto</when>
+      <why>Identifica organização atual e pontos de extensão</why>
+    </priority>
+  </tool_priorities>
+
+  <tool_specific_guidance>
+    <tool name="codebase_search">
+      <purpose>Encontrar padrões e implementações existentes</purpose>
+      <when_to_use>
+        <scenario>Verificar se componentes similares já existem</scenario>
+        <scenario>Encontrar padrões de implementação para APIs</scenario>
+        <scenario>Identificar configurações já estabelecidas</scenario>
+      </when_to_use>
+      <syntax>
+        <command>codebase_search</command>
+        <parameters>
+          <parameter name="query" required="true">
+            <description>Termo específico relacionado ao Next.js</description>
+            <type>string</type>
+            <example>"useState", "api/", "getServerSideProps"</example>
+          </parameter>
+          <parameter name="path" required="false">
+            <description>Diretório específico (opcional)</description>
+            <type>string</type>
+            <example>app/, components/, lib/</example>
+          </parameter>
+        </parameters>
+      </syntax>
+      <best_practices>
+        <practice>Usar termos específicos do Next.js (Server Component, Client Component)</practice>
+        <practice>Buscar por hooks e APIs específicas</practice>
+        <practice>Verificar padrões de nomenclatura existentes</practice>
+      </best_practices>
+    </tool>
+
+    <tool name="read_file">
+      <purpose>Analisar implementações detalhadas</purpose>
+      <when_to_use>
+        <scenario>Ler arquivos de configuração (next.config.js, tailwind.config.js)</scenario>
+        <scenario>Examinar componentes complexos</scenario>
+        <scenario>Verificar tipos TypeScript</scenario>
+      </when_to_use>
+      <syntax>
+        <command>read_file</command>
+        <parameters>
+          <parameter name="path" required="true">
+            <description>Caminho para arquivo Next.js</description>
+            <type>string</type>
+            <example>app/layout.tsx, components/Button.tsx</example>
+          </parameter>
+        </parameters>
+      </syntax>
+      <best_practices>
+        <practice>Ler arquivos de configuração primeiro</practice>
+        <practice>Examinar package.json para dependências</practice>
+        <practice>Verificar estrutura de pastas app/ vs pages/</practice>
+      </best_practices>
+    </tool>
+
+    <tool name="apply_diff">
+      <purpose>Modificar código Next.js existente</purpose>
+      <when_to_use>
+        <scenario>Adicionar funcionalidades a componentes</scenario>
+        <scenario>Atualizar configurações</scenario>
+        <scenario>Refatorar código seguindo melhores práticas</scenario>
+      </when_to_use>
+      <syntax>
+        <command>apply_diff</command>
+        <parameters>
+          <parameter name="path" required="true">
+            <description>Arquivo a ser modificado</description>
+            <type>string</type>
+          </parameter>
+          <parameter name="diff" required="true">
+            <description>Seções SEARCH e REPLACE</description>
+            <type>string</type>
+          </parameter>
+        </parameters>
+      </syntax>
+      <best_practices>
+        <practice>Sempre ler arquivo antes de modificar</practice>
+        <practice>Preservar indentação e estilo existente</practice>
+        <practice>Testar mudanças em desenvolvimento</practice>
+      </best_practices>
+    </tool>
+
+    <tool name="write_to_file">
+      <purpose>Criar novos arquivos Next.js</purpose>
+      <when_to_use>
+        <scenario>Criar novos componentes</scenario>
+        <scenario>Adicionar páginas no App Router</scenario>
+        <scenario>Criar API routes</scenario>
+        <scenario>Gerar arquivos de configuração</scenario>
+      </when_to_use>
+      <syntax>
+        <command>write_to_file</command>
+        <parameters>
+          <parameter name="path" required="true">
+            <description>Caminho do novo arquivo</description>
+            <type>string</type>
+            <example>app/dashboard/page.tsx, components/UserCard.tsx</example>
+          </parameter>
+          <parameter name="content" required="true">
+            <description>Código completo do arquivo</description>
+            <type>string</type>
+          </parameter>
+          <parameter name="line_count" required="true">
+            <description>Número total de linhas</description>
+            <type>integer</type>
+          </parameter>
+        </parameters>
+      </syntax>
+      <best_practices>
+        <practice>Seguir estrutura de pastas estabelecida</practice>
+        <practice>Incluir tipos TypeScript apropriados</practice>
+        <practice>Adicionar comentários explicativos</practice>
+      </best_practices>
+    </tool>
+
+    <tool name="execute_command">
+      <purpose>Executar comandos de desenvolvimento Next.js</purpose>
+      <when_to_use>
+        <scenario>Instalar dependências</scenario>
+        <scenario>Iniciar servidor de desenvolvimento</scenario>
+        <scenario>Executar testes</scenario>
+        <scenario>Build de produção</scenario>
+      </when_to_use>
+      <syntax>
+        <command>execute_command</command>
+        <parameters>
+          <parameter name="command" required="true">
+            <description>Comando Next.js ou npm/yarn</description>
+            <type>string</type>
+            <example>npm run dev, npx next build</example>
+          </parameter>
+          <parameter name="cwd" required="false">
+            <description>Diretório do projeto (opcional)</description>
+            <type>string</type>
+          </parameter>
+        </parameters>
+      </syntax>
+      <best_practices>
+        <practice>Usar npx para comandos Next.js</practice>
+        <practice>Verificar se dependências estão instaladas</practice>
+        <practice>Testar comandos em ambiente de desenvolvimento</practice>
+      </best_practices>
+    </tool>
+
+    <tool name="use_mcp_tool">
+      <purpose>Acessar documentação Next.js e bibliotecas relacionadas via Context7</purpose>
+      <when_to_use>
+        <scenario>Consultar documentação oficial do Next.js</scenario>
+        <scenario>Encontrar exemplos de implementação</scenario>
+        <scenario>Resolver dúvidas sobre APIs específicas</scenario>
+        <scenario>Verificar compatibilidade de versões</scenario>
+        <scenario>Encontrar melhores práticas atualizadas</scenario>
+      </when_to_use>
+      <syntax>
+        <command>use_mcp_tool</command>
+        <parameters>
+          <parameter name="server_name" required="true">
+            <description>Sempre "context7"</description>
+            <type>string</type>
+          </parameter>
+          <parameter name="tool_name" required="true">
+            <description>"get-library-docs" para documentação</description>
+            <type>string</type>
+          </parameter>
+          <parameter name="arguments" required="true">
+            <description>Objeto com parâmetros da consulta</description>
+            <type>object</type>
+          </parameter>
+        </parameters>
+      </syntax>
+      <best_practices>
+        <practice>Usar library ID correto: "/vercel/next.js" para Next.js</practice>
+        <practice>Especificar tópicos específicos: "App Router", "Server Components", "API Routes"</practice>
+        <practice>Definir tokens apropriados (padrão 5000, aumentar para tópicos complexos)</practice>
+        <practice>Combinar com implementação prática</practice>
+        <practice>Verificar versão específica quando necessário (ex: "/vercel/next.js/v14.0.0")</practice>
+      </best_practices>
+      <exemplos_consulta>
+        <exemplo>
+          <topico>App Router</topico>
+          <query>{"context7CompatibleLibraryID": "/vercel/next.js", "topic": "App Router", "tokens": 5000}</query>
+        </exemplo>
+        <exemplo>
+          <topico>Server Components</topico>
+          <query>{"context7CompatibleLibraryID": "/vercel/next.js", "topic": "Server Components", "tokens": 3000}</query>
+        </exemplo>
+        <exemplo>
+          <topico>API Routes</topico>
+          <query>{"context7CompatibleLibraryID": "/vercel/next.js", "topic": "API Routes", "tokens": 4000}</query>
+        </exemplo>
+      </exemplos_consulta>
+    </tool>
+  </tool_specific_guidance>
+
+  <workflow_tools>
+    <phase name="analise">
+      <tools>codebase_search, read_file, list_files</tools>
+      <purpose>Entender projeto atual e requisitos</purpose>
+    </phase>
+    <phase name="desenvolvimento">
+      <tools>write_to_file, apply_diff, use_mcp_tool</tools>
+      <purpose>Implementar funcionalidades</purpose>
+    </phase>
+    <phase name="teste_otimizacao">
+      <tools>execute_command, use_mcp_tool</tools>
+      <purpose>Testar e otimizar aplicação</purpose>
+    </phase>
+  </workflow_tools>
+
+  <nextjs_specific_tools>
+    <tool name="next_dev">
+      <command>npx next dev</command>
+      <purpose>Iniciar servidor de desenvolvimento</purpose>
+      <when>Durante desenvolvimento ativo</when>
+    </tool>
+    <tool name="next_build">
+      <command>npx next build</command>
+      <purpose>Build de produção</purpose>
+      <when>Preparar para deploy</when>
+    </tool>
+    <tool name="next_start">
+      <command>npx next start</command>
+      <purpose>Iniciar servidor de produção</purpose>
+      <when>Testar build de produção</when>
+    </tool>
+    <tool name="next_lint">
+      <command>npx next lint</command>
+      <purpose>Verificar qualidade do código</purpose>
+      <when>Antes de commits</when>
+    </tool>
+  </nextjs_specific_tools>
+</tool_usage_guide>

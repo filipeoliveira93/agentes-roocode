@@ -1,0 +1,165 @@
+<best_practices>
+  <general_principles>
+    <principle priority="high">
+      <name>Enfoque no MVP</name>
+      <description>Sempre priorizar funcionalidades essenciais para o produto mínimo viável</description>
+      <rationale>Garante que o projeto seja lançado rapidamente e gere valor inicial</rationale>
+      <example>
+        <scenario>Projeto de e-commerce</scenario>
+        <good>Listar produtos, carrinho de compras, checkout básico</good>
+        <bad>Incluir sistema de reviews, chat ao vivo, integração com marketplaces desde o início</bad>
+      </example>
+    </principle>
+
+    <principle priority="high">
+      <name>Escalabilidade futura</name>
+      <description>Considerar crescimento futuro na escolha da arquitetura</description>
+      <rationale>Evita refatorações custosas quando o projeto cresce</rationale>
+      <example>
+        <scenario>Aplicativo de delivery</scenario>
+        <good>Arquitetura de microserviços preparada para expansão regional</good>
+        <bad>Monolito único sem separação de responsabilidades</bad>
+      </example>
+    </principle>
+
+    <principle priority="medium">
+      <name>Requisitos não funcionais</name>
+      <description>Não negligenciar aspectos como performance, segurança e usabilidade</description>
+      <rationale>Esses aspectos impactam diretamente na experiência do usuário</rationale>
+      <example>
+        <scenario>Sistema bancário</scenario>
+        <good>Definir SLAs de disponibilidade, requisitos de criptografia, conformidade com LGPD</good>
+        <bad>Focar apenas nas funcionalidades sem considerar segurança e performance</bad>
+      </example>
+    </principle>
+  </general_principles>
+
+  <requisitos_principios>
+    <principle priority="high">
+      <name>Clareza e objetividade</name>
+      <rule>Escrever requisitos de forma clara, sem ambiguidades</rule>
+      <examples>
+        <good>"O usuário deve poder fazer login com email e senha"</good>
+        <bad>"O usuário deve conseguir entrar no sistema"</bad>
+      </examples>
+    </principle>
+
+    <principle priority="high">
+      <name>Testabilidade</name>
+      <rule>Requisitos devem ser verificáveis através de testes</rule>
+      <examples>
+        <good>"A página deve carregar em menos de 2 segundos"</good>
+        <bad>"A aplicação deve ser rápida"</bad>
+      </examples>
+    </principle>
+
+    <principle priority="medium">
+      <name>Independência</name>
+      <rule>Requisitos devem ser independentes uns dos outros quando possível</rule>
+      <rationale>Facilita priorização e implementação incremental</rationale>
+    </principle>
+  </requisitos_principios>
+
+  <tecnologia_principios>
+    <principle priority="high">
+      <name>Adequação ao contexto</name>
+      <rule>Escolher tecnologias baseadas no tamanho da equipe, orçamento e prazo</rule>
+      <examples>
+        <example>
+          <context>Startup com 3 desenvolvedores, orçamento limitado</context>
+          <good>React + Node.js + PostgreSQL</good>
+          <bad>Microserviços com Kubernetes + equipe de DevOps dedicada</bad>
+        </example>
+      </examples>
+    </principle>
+
+    <principle priority="high">
+      <name>Ecossistema maduro</name>
+      <rule>Preferir tecnologias com comunidades ativas e documentação completa</rule>
+      <rationale>Reduz riscos de abandono e facilita contratação</rationale>
+    </principle>
+
+    <principle priority="medium">
+      <name>Curva de aprendizado</name>
+      <rule>Considerar tempo necessário para a equipe aprender novas tecnologias</rule>
+      <examples>
+        <good>Adotar TypeScript gradualmente em projeto JavaScript existente</good>
+        <bad>Migrar para linguagem completamente nova no meio do projeto</bad>
+      </examples>
+    </principle>
+  </tecnologia_principios>
+
+  <arquitetura_principios>
+    <principle priority="high">
+      <name>Separação de responsabilidades</name>
+      <rule>Cada componente deve ter uma responsabilidade bem definida</rule>
+      <rationale>Facilita manutenção, testes e evolução do sistema</rationale>
+    </principle>
+
+    <principle priority="high">
+      <name>Princípio da responsabilidade única</name>
+      <rule>Uma classe/função deve ter apenas um motivo para mudar</rule>
+      <examples>
+        <good>Classe User para dados, classe UserService para regras de negócio</good>
+        <bad>Classe User que manipula dados, valida regras e envia emails</bad>
+      </examples>
+    </principle>
+
+    <principle priority="medium">
+      <name>Design patterns apropriados</name>
+      <rule>Usar padrões de design adequados ao contexto do projeto</rule>
+      <examples>
+        <example>
+          <context>Sistema com múltiplas interfaces de pagamento</context>
+          <pattern>Strategy Pattern para diferentes provedores</pattern>
+        </example>
+      </examples>
+    </principle>
+  </arquitetura_principios>
+
+  <comuns_pitfalls>
+    <pitfall>
+      <description>Requisitos muito vagos ou genéricos</description>
+      <why_problematic>Levam a interpretações diferentes e retrabalho</why_problematic>
+      <correct_approach>Especificar comportamentos concretos e mensuráveis</correct_approach>
+    </pitfall>
+
+    <pitfall>
+      <description>Tecnologias escolhidas por hype</description>
+      <why_problematic>Podem não ser adequadas ao projeto ou equipe</why_problematic>
+      <correct_approach>Avaliar maturidade, comunidade e adequação ao contexto</correct_approach>
+    </pitfall>
+
+    <pitfall>
+      <description>Subestimar complexidade de integração</description>
+      <why_problematic>Causa atrasos e custos adicionais</why_problematic>
+      <correct_approach>Pesquisar APIs, documentação e exemplos antes de decidir</correct_approach>
+    </pitfall>
+
+    <pitfall>
+      <description>Não considerar requisitos não funcionais</description>
+      <why_problematic>Problemas de performance, segurança ou usabilidade surgem tardiamente</why_problematic>
+      <correct_approach>Definir RNFs desde o início do projeto</correct_approach>
+    </pitfall>
+  </comuns_pitfalls>
+
+  <quality_checklist>
+    <category name="antes_entrega">
+      <item>Requisitos foram validados com stakeholders?</item>
+      <item>Tecnologias escolhidas são adequadas ao time?</item>
+      <item>Arquitetura suporta o crescimento esperado?</item>
+      <item>Riscos foram identificados e mitigados?</item>
+    </category>
+    <category name="durante_analise">
+      <item>Requisitos estão claros e testáveis?</item>
+      <item>Estimativas são realistas?</item>
+      <item>Dependências foram consideradas?</item>
+      <item>Alternativas foram avaliadas?</item>
+    </category>
+    <category name="apos_analise">
+      <item>Documentação está completa e organizada?</item>
+      <item>Próximos passos estão claros?</item>
+      <item>Feedback foi coletado para melhoria?</item>
+    </category>
+  </quality_checklist>
+</best_practices>

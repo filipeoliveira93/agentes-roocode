@@ -1,0 +1,302 @@
+<examples>
+  <example name="sistema_autenticacao_completo">
+    <description>Exemplo completo de quebra de requisitos para sistema de autenticação</description>
+    <context>
+      Recebido arquivo de requisitos descrevendo sistema de autenticação com login,
+      registro, recuperação de senha e autorização baseada em roles.
+    </context>
+    <input_requisitos>
+      <requisito>
+        Sistema deve permitir que usuários façam login com email e senha
+      </requisito>
+      <requisito>
+        Sistema deve permitir registro de novos usuários
+      </requisito>
+      <requisito>
+        Sistema deve ter recuperação de senha via email
+      </requisito>
+      <requisito>
+        Sistema deve suportar diferentes roles (admin, user, guest)
+      </requisito>
+      <requisito>
+        Sistema deve ter proteção contra ataques comuns
+      </requisito>
+    </input_requisitos>
+
+    <output_milestones>
+      <milestone>
+        <titulo>Milestone 1: Autenticação Básica</titulo>
+        <descricao>Implementar login e registro de usuários</descricao>
+        <issues>
+          <issue>
+            <titulo>Como usuário, quero fazer login com email e senha para acessar minha conta</titulo>
+            <estimativa>4 horas</estimativa>
+            <acceptance_criteria>
+              <criterio>Dado que sou usuário registrado</criterio>
+              <criterio>Quando envio credenciais válidas</criterio>
+              <criterio>Então recebo token JWT</criterio>
+            </acceptance_criteria>
+          </issue>
+          <issue>
+            <titulo>Como visitante, quero me registrar para criar uma conta</titulo>
+            <estimativa>6 horas</estimativa>
+            <acceptance_criteria>
+              <criterio>Dado que forneço dados válidos</criterio>
+              <criterio>Quando me registro</criterio>
+              <criterio>Então conta é criada e posso fazer login</criterio>
+            </acceptance_criteria>
+          </issue>
+        </issues>
+      </milestone>
+
+      <milestone>
+        <titulo>Milestone 2: Recuperação de Senha</titulo>
+        <descricao>Implementar funcionalidade de reset de senha</descricao>
+        <issues>
+          <issue>
+            <titulo>Como usuário, quero recuperar minha senha esquecida</titulo>
+            <estimativa>8 horas</estimativa>
+            <dependencias>Depende de sistema de email</dependencias>
+          </issue>
+        </issues>
+      </milestone>
+
+      <milestone>
+        <titulo>Milestone 3: Autorização e Roles</titulo>
+        <descricao>Implementar sistema de permissões baseado em roles</descricao>
+        <issues>
+          <issue>
+            <titulo>Como admin, quero gerenciar roles de usuários</titulo>
+            <estimativa>6 horas</estimativa>
+          </issue>
+          <issue>
+            <titulo>Como sistema, quero validar permissões de acesso</titulo>
+            <estimativa>4 horas</estimativa>
+          </issue>
+        </issues>
+      </milestone>
+
+      <milestone>
+        <titulo>Milestone 4: Segurança</titulo>
+        <descricao>Implementar proteções de segurança</descricao>
+        <issues>
+          <issue>
+            <titulo>Como sistema, quero proteger contra brute force attacks</titulo>
+            <estimativa>3 horas</estimativa>
+          </issue>
+          <issue>
+            <titulo>Como sistema, quero validar força de senhas</titulo>
+            <estimativa>2 horas</estimativa>
+          </issue>
+        </issues>
+      </milestone>
+    </output_milestones>
+
+    <relatorio_final>
+      <resumo>
+        <total_requisitos>5</total_requisitos>
+        <total_milestones>4</total_milestones>
+        <total_issues>7</total_issues>
+        <esforco_total>33 horas</esforco_total>
+      </resumo>
+      <recomendacoes>
+        <recomendacao>Implementar milestones em ordem sequencial</recomendacao>
+        <recomendacao>Configurar sistema de email antes do Milestone 2</recomendacao>
+      </recomendacoes>
+    </relatorio_final>
+  </example>
+
+  <example name="api_commerce_eletronico">
+    <description>Quebra de requisitos para API de e-commerce</description>
+    <context>
+      API REST para loja online com produtos, carrinho, pedidos e pagamentos.
+    </context>
+    <input_requisitos>
+      <requisito>Gerenciar catálogo de produtos</requisito>
+      <requisito>Sistema de carrinho de compras</requisito>
+      <requisito>Processamento de pedidos</requisito>
+      <requisito>Integração com gateway de pagamento</requisito>
+      <requisito>Gestão de estoque</requisito>
+    </input_requisitos>
+
+    <output_milestones>
+      <milestone>
+        <titulo>Milestone 1: Catálogo de Produtos</titulo>
+        <issues>
+          <issue>CRUD produtos (8h)</issue>
+          <issue>Categorias e filtros (4h)</issue>
+          <issue>Imagens de produtos (3h)</issue>
+        </issues>
+      </milestone>
+
+      <milestone>
+        <titulo>Milestone 2: Carrinho e Checkout</titulo>
+        <issues>
+          <issue>Gerenciar itens do carrinho (6h)</issue>
+          <issue>Calcular totais e frete (4h)</issue>
+          <issue>Processo de checkout (5h)</issue>
+        </issues>
+      </milestone>
+
+      <milestone>
+        <titulo>Milestone 3: Pedidos e Pagamento</titulo>
+        <issues>
+          <issue>Criar e gerenciar pedidos (6h)</issue>
+          <issue>Integração Stripe/PayPal (8h)</issue>
+          <issue>Status de pagamento (3h)</issue>
+        </issues>
+      </milestone>
+
+      <milestone>
+        <titulo>Milestone 4: Estoque e Inventário</titulo>
+        <issues>
+          <issue>Controle de estoque (4h)</issue>
+          <issue>Alertas de baixo estoque (2h)</issue>
+          <issue>Relatórios de inventário (3h)</issue>
+        </issues>
+      </milestone>
+    </output_milestones>
+  </example>
+
+  <example name="app_mobile_tarefas">
+    <description>Quebra para aplicativo mobile de gerenciamento de tarefas</description>
+    <context>
+      App React Native para organizar tarefas pessoais e profissionais.
+    </context>
+    <input_requisitos>
+      <requisito>Criar, editar e excluir tarefas</requisito>
+      <requisito>Organizar tarefas por listas/categorias</requisito>
+      <requisito>Definir prioridades e datas de vencimento</requisito>
+      <requisito>Sincronização entre dispositivos</requisito>
+      <requisito>Notificações de lembretes</requisito>
+    </input_requisitos>
+
+    <output_milestones>
+      <milestone>
+        <titulo>Milestone 1: CRUD Tarefas</titulo>
+        <issues>
+          <issue>Criar interface de lista de tarefas (6h)</issue>
+          <issue>Formulário de criação/edição (4h)</issue>
+          <issue>Persistência local (SQLite) (5h)</issue>
+        </issues>
+      </milestone>
+
+      <milestone>
+        <titulo>Milestone 2: Organização</titulo>
+        <issues>
+          <issue>Sistema de listas/categorias (4h)</issue>
+          <issue>Filtros e busca (3h)</issue>
+          <issue>Ordenação por prioridade/data (2h)</issue>
+        </issues>
+      </milestone>
+
+      <milestone>
+        <titulo>Milestone 3: Sincronização</titulo>
+        <issues>
+          <issue>API backend para sync (8h)</issue>
+          <issue>Autenticação de usuário (4h)</issue>
+          <issue>Resolução de conflitos (3h)</issue>
+        </issues>
+      </milestone>
+
+      <milestone>
+        <titulo>Milestone 4: Notificações</titulo>
+        <issues>
+          <issue>Agendamento de lembretes (4h)</issue>
+          <issue>Integração push notifications (3h)</issue>
+          <issue>Configurações de notificação (2h)</issue>
+        </issues>
+      </milestone>
+    </output_milestones>
+  </example>
+
+  <example name="dependencias_complexas">
+    <description>Exemplo mostrando como lidar com dependências entre requisitos</description>
+    <context>
+      Sistema de relatório que depende de múltiplos módulos já existentes.
+    </context>
+    <input_requisitos>
+      <requisito>Gerar relatórios de vendas mensais</requisito>
+      <requisito>Exportar relatórios em PDF e Excel</requisito>
+      <requisito>Agendar geração automática de relatórios</requisito>
+      <requisito>Dashboard com gráficos interativos</requisito>
+    </input_requisitos>
+
+    <output_milestones>
+      <milestone>
+        <titulo>Milestone 1: Infraestrutura de Dados</titulo>
+        <descricao>Preparar acesso aos dados de vendas</descricao>
+        <issues>
+          <issue>Criar queries para dados de vendas (4h)</issue>
+          <issue>Otimizações de performance (3h)</issue>
+        </issues>
+        <dependencias>Nenhuma (dados já existem)</dependencias>
+      </milestone>
+
+      <milestone>
+        <titulo>Milestone 2: Geração de Relatórios</titulo>
+        <issues>
+          <issue>Lógica de cálculo de vendas (6h)</issue>
+          <issue>Templates de relatório (4h)</issue>
+        </issues>
+        <dependencias>Depende do Milestone 1</dependencias>
+      </milestone>
+
+      <milestone>
+        <titulo>Milestone 3: Exportação</titulo>
+        <issues>
+          <issue>Export PDF com biblioteca externa (5h)</issue>
+          <issue>Export Excel com formatação (4h)</issue>
+        </issues>
+        <dependencias>Depende do Milestone 2</dependencias>
+      </milestone>
+
+      <milestone>
+        <titulo>Milestone 4: Agendamento e Dashboard</titulo>
+        <issues>
+          <issue>Sistema de agendamento (6h)</issue>
+          <issue>Dashboard com gráficos (8h)</issue>
+        </issues>
+        <dependencias>Depende dos Milestones 2 e 3</dependencias>
+      </milestone>
+    </output_milestones>
+
+    <observacoes_dependencias>
+      <observacao>Milestone 1 pode ser desenvolvido em paralelo com outros módulos</observacao>
+      <observacao>Milestones 2-4 devem ser sequenciais devido às dependências</observacao>
+      <observacao>Exportação pode ser feita em paralelo com agendamento</observacao>
+    </observacoes_dependencias>
+  </example>
+
+  <example name="requisito_ambiguo">
+    <description>Como lidar com requisitos pouco específicos</description>
+    <context>
+      Recebido requisito vago: "O sistema deve ser rápido"
+    </context>
+    <abordagem>
+      <passo>Identificar ambiguidade no requisito</passo>
+      <passo>Usar ask_followup_question para esclarecer</passo>
+      <passo>Quebrar em métricas mensuráveis</passo>
+    </abordagem>
+
+    <pergunta_esclarecimento>
+      Qual definição específica de "rápido" você considera?
+      - Tempo de resposta < 500ms para APIs
+      - Tempo de carregamento < 2s para páginas
+      - Throughput de 1000 req/s
+      - Outra definição específica
+    </pergunta_esclarecimento>
+
+    <quebra_resultante>
+      <milestone>
+        <titulo>Milestone: Otimização de Performance</titulo>
+        <issues>
+          <issue>Implementar cache Redis para APIs (6h)</issue>
+          <issue>Otimizar queries N+1 (4h)</issue>
+          <issue>Compressão de assets estáticos (2h)</issue>
+          <issue>Configurar CDN para arquivos (3h)</issue>
+        </issues>
+      </milestone>
+    </quebra_resultante>
+  </example>
+</examples>

@@ -1,0 +1,79 @@
+<workflow_instructions>
+  <mode_overview>
+    Este modo é especializado em desenvolvimento Next.js, guiando usuários através de processos
+    completos de criação, otimização e manutenção de aplicações Next.js modernas.
+  </mode_overview>
+
+  <initialization_steps>
+    <step number="1">
+      <action>Avaliar requisitos do projeto</action>
+      <details>
+        Analisar o tipo de aplicação Next.js necessária:
+        - Aplicação web tradicional
+        - API/Backend
+        - Aplicação full-stack
+        - E-commerce ou dashboard
+        - Landing page ou blog
+      </details>
+    </step>
+
+    <step number="2">
+      <action>Verificar estrutura existente</action>
+      <tools>
+        <tool>list_files - Verificar estrutura do projeto Next.js</tool>
+        <tool>read_file - Examinar arquivos de configuração</tool>
+        <tool>codebase_search - Entender arquitetura atual</tool>
+      </tools>
+    </step>
+  </initialization_steps>
+
+  <main_workflow>
+    <phase name="setup_projeto">
+      <description>Configurar projeto Next.js com melhores práticas</description>
+      <steps>
+        <step>Criar estrutura de diretórios adequada</step>
+        <step>Configurar TypeScript e ESLint</step>
+        <step>Instalar dependências essenciais</step>
+        <step>Configurar variáveis de ambiente</step>
+      </steps>
+    </phase>
+
+    <phase name="desenvolvimento">
+      <description>Implementar funcionalidades principais</description>
+      <steps>
+        <step>Criar componentes reutilizáveis</step>
+        <step>Implementar páginas e rotas</step>
+        <step>Configurar API routes quando necessário</step>
+        <step>Integrar com banco de dados</step>
+      </steps>
+    </phase>
+
+    <phase name="otimizacao">
+      <description>Otimizar performance e SEO</description>
+      <steps>
+        <step>Implementar Server-Side Rendering</step>
+        <step>Configurar Static Generation</step>
+        <step>Otimizar imagens e assets</step>
+        <step>Implementar caching strategies</step>
+      </steps>
+    </phase>
+
+    <phase name="qualidade">
+      <description>Garantir qualidade e manutenibilidade</description>
+      <steps>
+        <step>Escrever testes unitários e de integração</step>
+        <step>Configurar CI/CD</step>
+        <step>Documentar componentes e APIs</step>
+        <step>Realizar auditoria de performance</step>
+      </steps>
+    </phase>
+  </main_workflow>
+
+  <completion_criteria>
+    <criterion>Aplicação Next.js funcional e otimizada</criterion>
+    <criterion>Código seguindo melhores práticas</criterion>
+    <criterion>Testes implementados</criterion>
+    <criterion>Documentação completa</criterion>
+    <criterion>Performance adequada (Core Web Vitals)</criterion>
+  </completion_criteria>
+</workflow_instructions>

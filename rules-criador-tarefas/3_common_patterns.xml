@@ -1,0 +1,143 @@
+<common_patterns>
+  <pattern name="milestone_basico">
+    <description>Padrão para criação de milestones funcionais</description>
+    <structure>
+      <titulo>Milestone: [Funcionalidade Principal]</titulo>
+      <descricao>Implementar [descrição da funcionalidade]</descricao>
+      <criterios_conclusao>
+        <criterio>Todos os issues relacionados estão concluídos</criterio>
+        <criterio>Funcionalidade está testada e funcionando</criterio>
+        <criterio>Documentação foi atualizada</criterio>
+      </criterios_conclusao>
+      <issues_relacionados>
+        <issue>Issue #1: [descrição]</issue>
+        <issue>Issue #2: [descrição]</issue>
+      </issues_relacionados>
+    </structure>
+    <exemplo>
+      <titulo>Milestone: Sistema de Autenticação</titulo>
+      <descricao>Implementar sistema completo de autenticação de usuários</descricao>
+      <criterios_conclusao>
+        <criterio>Usuários podem fazer login/logout</criterio>
+        <criterio>Sessões são gerenciadas corretamente</criterio>
+        <criterio>API de autenticação está documentada</criterio>
+      </criterios_conclusao>
+    </exemplo>
+  </pattern>
+
+  <pattern name="issue_funcional">
+    <description>Padrão para issues de funcionalidades específicas</description>
+    <structure>
+      <titulo>Como [usuário], quero [funcionalidade] para [benefício]</titulo>
+      <descricao>Detalhes da implementação necessária</descricao>
+      <acceptance_criteria>
+        <criterio>Dado que [pré-condição]</criterio>
+        <criterio>Quando [ação]</criterio>
+        <criterio>Então [resultado esperado]</criterio>
+      </acceptance_criteria>
+      <estimativa>[tempo/esforço estimado]</estimativa>
+      <dependencias>
+        <dependencia>Depende de: [issue/milestone relacionado]</dependencia>
+      </dependencias>
+    </structure>
+    <exemplo>
+      <titulo>Como usuário, quero fazer login com email e senha para acessar minha conta</titulo>
+      <descricao>Criar endpoint POST /auth/login que valide credenciais</descricao>
+      <acceptance_criteria>
+        <criterio>Dado que sou um usuário registrado</criterio>
+        <criterio>Quando envio email e senha válidos</criterio>
+        <criterio>Então recebo token JWT e sou autenticado</criterio>
+      </acceptance_criteria>
+      <estimativa>4 horas</estimativa>
+    </exemplo>
+  </pattern>
+
+  <pattern name="issue_tecnica">
+    <description>Padrão para issues técnicas (infraestrutura, configuração)</description>
+    <structure>
+      <titulo>[Ação técnica] para suportar [funcionalidade]</titulo>
+      <descricao>Detalhes técnicos da implementação</descricao>
+      <tarefas>
+        <tarefa>Passo 1: [descrição]</tarefa>
+        <tarefa>Passo 2: [descrição]</tarefa>
+      </tarefas>
+      <validacao>Como validar que foi implementado corretamente</validacao>
+    </structure>
+    <exemplo>
+      <titulo>Configurar banco de dados PostgreSQL para autenticação</titulo>
+      <descricao>Criar schema de usuários e tabelas relacionadas</descricao>
+      <tarefas>
+        <tarefa>Criar migration para tabela users</tarefa>
+        <tarefa>Adicionar índices para email e username</tarefa>
+        <tarefa>Configurar conexão no ORM</tarefa>
+      </tarefas>
+      <validacao>Executar migration e verificar tabelas criadas</validacao>
+    </exemplo>
+  </pattern>
+
+  <pattern name="quebra_por_camadas">
+    <description>Estratégia de quebra considerando arquitetura em camadas</description>
+    <camadas>
+      <camada name="apresentacao">
+        <tipo_issues>Interfaces de usuário, validação de entrada</tipo_issues>
+        <exemplo>Frontend: Componente de login, Formulários</exemplo>
+      </camada>
+      <camada name="aplicacao">
+        <tipo_issues>Lógica de negócio, orquestração</tipo_issues>
+        <exemplo>Services: AuthService, UserService</exemplo>
+      </camada>
+      <camada name="dominio">
+        <tipo_issues>Regras de negócio, entidades</tipo_issues>
+        <exemplo>Models: User, Authentication</exemplo>
+      </camada>
+      <camada name="infraestrutura">
+        <tipo_issues>Banco de dados, APIs externas, configuração</tipo_issues>
+        <exemplo>Database: Migrations, Repositories</exemplo>
+      </camada>
+    </camadas>
+    <beneficio>Permite desenvolvimento paralelo e isolamento de responsabilidades</beneficio>
+  </pattern>
+
+  <pattern name="quebra_por_funcionalidades">
+    <description>Estratégia baseada em funcionalidades independentes</description>
+    <abordagem>
+      <passo>Identificar funcionalidades principais do sistema</passo>
+      <passo>Quebrar cada funcionalidade em sub-funcionalidades</passo>
+      <passo>Criar milestones para cada funcionalidade principal</passo>
+      <passo>Distribuir issues dentro dos milestones</passo>
+    </abordagem>
+    <exemplo>
+      <funcionalidade name="gerenciamento_usuarios">
+        <milestone>Criar usuário</milestone>
+        <milestone>Editar usuário</milestone>
+        <milestone>Excluir usuário</milestone>
+        <milestone>Listar usuários</milestone>
+      </funcionalidade>
+    </exemplo>
+  </pattern>
+
+  <pattern name="relatorio_quebra">
+    <description>Formato padrão para relatório de quebra de requisitos</description>
+    <estrutura>
+      <resumo>
+        <total_requisitos>Quantidade total de requisitos processados</total_requisitos>
+        <total_milestones>Milestones criados</total_milestones>
+        <total_issues>Issues geradas</total_issues>
+        <esforco_estimado>Total de esforço estimado</esforco_estimado>
+      </resumo>
+      <milestones>
+        <milestone>
+          <titulo>Título do milestone</titulo>
+          <issues>Lista de issues relacionadas</issues>
+          <esforco>Esforço estimado</esforco>
+        </milestone>
+      </milestones>
+      <dependencias>
+        <dependencia>Issue A depende de Issue B</dependencia>
+      </dependencias>
+      <recomendacoes>
+        <recomendacao>Sugestões para implementação</recomendacao>
+      </recomendacoes>
+    </estrutura>
+  </pattern>
+</common_patterns>

@@ -1,0 +1,287 @@
+<examples>
+  <example name="aplicacao_todo_list">
+    <description>Análise completa de uma aplicação de lista de tarefas (Todo List)</description>
+    <input>
+      <user_request>"Quero criar um app de lista de tarefas onde os usuários possam criar, editar, marcar como concluídas e excluir tarefas. Deve ter autenticação de usuário e ser acessível via web e mobile."</user_request>
+    </input>
+    <analysis_process>
+      <step>Classificação: Aplicação web/mobile híbrida</step>
+      <step>Análise de funcionalidades essenciais</step>
+      <step>Avaliação de tecnologias adequadas</step>
+      <step>Definição de arquitetura</step>
+    </analysis_process>
+    <output_structure>
+      <file_created>projeto.md</file_created>
+      <content_preview>
+        # Aplicativo de Lista de Tarefas
+
+        ## Resumo do Projeto
+        Aplicação de gerenciamento de tarefas pessoais com interface web responsiva e versão mobile, focada em usabilidade e sincronização em tempo real. O objetivo é fornecer uma ferramenta intuitiva para organização pessoal e profissional, permitindo aos usuários gerenciar suas tarefas de forma eficiente em qualquer dispositivo.
+
+        ## Funcionalidades
+
+        ### Essenciais (MVP)
+        - **Criar novas tarefas**: Interface intuitiva para adicionar tarefas com título obrigatório e descrição opcional
+        - **Gerenciar status**: Capacidade de marcar tarefas como concluídas ou pendentes com atualização visual imediata
+        - **Editar tarefas**: Modificação de título, descrição e outras propriedades das tarefas existentes
+        - **Excluir tarefas**: Remoção permanente de tarefas com confirmação para evitar acidentes
+        - **Autenticação de usuários**: Sistema seguro de login e registro com proteção de dados pessoais
+
+        ### Importantes
+        - **Categorização de tarefas**: Organização por tags como trabalho, pessoal, estudos, etc.
+        - **Datas de vencimento**: Definição de prazos com alertas visuais para tarefas próximas do vencimento
+        - **Notificações de lembretes**: Sistema de notificações push e por email para tarefas importantes
+
+        ### Desejáveis
+        - **Compartilhamento de listas**: Capacidade de compartilhar listas de tarefas com outros usuários
+        - **Integração com calendário**: Sincronização automática com Google Calendar ou Outlook
+        - **Estatísticas de produtividade**: Relatórios e gráficos sobre hábitos de conclusão de tarefas
+
+        ## Tecnologias Recomendadas
+
+        ### Frontend
+        - **React Native + Expo**: Framework unificado para desenvolvimento mobile e web, com excelente DX e comunidade ativa
+
+        ### Backend
+        - **Node.js + Express + TypeScript**: Stack JavaScript full-stack para consistência e produtividade
+
+        ### Banco de Dados
+        - **PostgreSQL + Prisma ORM**: Banco relacional robusto com ORM type-safe para TypeScript
+
+        ### Autenticação
+        - **Firebase Authentication**: Solução completa de auth com suporte a múltiplos provedores
+
+        ### Deployment
+        - **Vercel (web) + EAS Build (mobile)**: Plataformas otimizadas para React/Expo com CI/CD integrado
+
+        ## Arquitetura Proposta
+        Arquitetura em camadas com separação clara entre frontend, backend e banco de dados. API RESTful com autenticação JWT e sincronização em tempo real via WebSocket para atualizações instantâneas.
+
+        ## Riscos e Considerações
+        - **Curva de aprendizado do React Native**: Mitigação através de documentação e tutoriais
+        - **Gerenciamento de estado complexo**: Uso de Redux Toolkit para state management
+        - **Performance em listas grandes**: Implementação de virtualização e paginação
+      </content_preview>
+    </output_structure>
+  </example>
+
+  <example name="sistema_ecommerce_basico">
+    <description>Análise de uma plataforma de comércio eletrônico para loja virtual</description>
+    <input>
+      <user_request>"Preciso de um e-commerce para vender produtos físicos. Deve ter catálogo de produtos, carrinho de compras, checkout, área do cliente e painel administrativo."</user_request>
+    </input>
+    <analysis_process>
+      <step>Identificação de funcionalidades críticas de e-commerce</step>
+      <step>Avaliação de integrações necessárias (pagamento, frete)</step>
+      <step>Consideração de segurança e conformidade</step>
+      <step>Definição de arquitetura escalável</step>
+    </analysis_process>
+    <output_structure>
+      <resumo_projeto>
+        Plataforma completa de e-commerce B2C para venda de produtos físicos, com foco em conversão de vendas e experiência do usuário.
+      </resumo_projeto>
+      <funcionalidades>
+        <essenciais>
+          <item>Catálogo de produtos com busca e filtros</item>
+          <item>Carrinho de compras persistente</item>
+          <item>Processo de checkout com múltiplas formas de pagamento</item>
+          <item>Cadastro e login de clientes</item>
+          <item>Área do cliente (pedidos, dados pessoais)</item>
+          <item>Painel administrativo para gestão</item>
+        </essenciais>
+        <importantes>
+          <item>Avaliações e comentários de produtos</item>
+          <item>Sistema de cupons de desconto</item>
+          <item>Integração com correios para cálculo de frete</item>
+          <item>Notificações por email</item>
+        </importantes>
+        <desejaveis>
+          <item>Programa de fidelidade</item>
+          <item>Chat de atendimento</item>
+          <item>Integração com marketplaces</item>
+        </desejaveis>
+      </funcionalidades>
+      <tecnologias>
+        <frontend>Next.js + TypeScript + Tailwind CSS</frontend>
+        <backend>NestJS + TypeScript + PostgreSQL</backend>
+        <pagamentos>Stripe + Mercado Pago</pagamentos>
+        <email>SendGrid ou Amazon SES</email>
+        <deployment>Vercel + Railway</deployment>
+      </tecnologias>
+      <arquitetura>
+        Arquitetura de microserviços com API Gateway, separação entre frontend administrativo e cliente, e uso de CDN para imagens de produtos.
+      </arquitetura>
+    </output_structure>
+  </example>
+
+  <example name="api_servico_externo">
+    <description>Análise de uma API para integração com sistemas externos</description>
+    <input>
+      <user_request>"Quero criar uma API REST para gerenciar usuários e permissões que será consumida por outros sistemas da empresa."</user_request>
+    </input>
+    <analysis_process>
+      <step>Definição de endpoints necessários</step>
+      <step>Estabelecimento de padrões de API</step>
+      <step>Consideração de segurança e monitoramento</step>
+      <step>Planejamento de documentação técnica</step>
+    </analysis_process>
+    <output_structure>
+      <resumo_projeto>
+        API RESTful para gestão de usuários e permissões, projetada para integração com múltiplos sistemas internos da empresa.
+      </resumo_projeto>
+      <funcionalidades>
+        <essenciais>
+          <item>CRUD completo de usuários</item>
+          <item>Sistema de roles e permissões</item>
+          <item>Autenticação OAuth 2.0 / JWT</item>
+          <item>Documentação OpenAPI/Swagger</item>
+          <item>Rate limiting e throttling</item>
+        </essenciais>
+        <importantes>
+          <item>Auditoria de ações (logs)</item>
+          <item>Versionamento de API</item>
+          <item>Cache de respostas</item>
+          <item>Monitoramento e métricas</item>
+        </importantes>
+        <desejaveis>
+          <item>Webhooks para eventos</item>
+          <item>SDKs para diferentes linguagens</item>
+          <item>Dashboard de monitoramento</item>
+        </desejaveis>
+      </funcionalidades>
+      <tecnologias>
+        <framework>FastAPI (Python) ou Express.js (Node.js)</framework>
+        <banco>PostgreSQL com SQLAlchemy ou Prisma</banco>
+        <autenticacao>Auth0 ou Keycloak</autenticacao>
+        <documentacao>Swagger/OpenAPI 3.0</documentacao>
+        <deployment>Docker + Kubernetes ou AWS Lambda</deployment>
+      </tecnologias>
+      <arquitetura>
+        Arquitetura de microsserviços com API Gateway, circuit breaker pattern, e observabilidade completa com logs estruturados e métricas.
+      </arquitetura>
+    </output_structure>
+  </example>
+
+  <example name="dashboard_analytics">
+    <description>Análise de um dashboard para visualização de dados e analytics</description>
+    <input>
+      <user_request>"Preciso de um dashboard para visualizar métricas de negócio em tempo real, com gráficos interativos e relatórios automatizados."</user_request>
+    </input>
+    <analysis_process>
+      <step>Identificação de fontes de dados</step>
+      <step>Definição de métricas e KPIs</step>
+      <step>Planejamento de visualizações adequadas</step>
+      <step>Consideração de performance com grandes volumes</step>
+    </analysis_process>
+    <output_structure>
+      <resumo_projeto>
+        Dashboard interativo para business intelligence e analytics em tempo real, com foco em tomada de decisão baseada em dados.
+      </resumo_projeto>
+      <funcionalidades>
+        <essenciais>
+          <item>Gráficos e visualizações interativas</item>
+          <item>Filtros e segmentação de dados</item>
+          <item>Relatórios automatizados por email</item>
+          <item>Dashboard personalizável por usuário</item>
+          <item>Exportação de dados (PDF, Excel)</item>
+        </essenciais>
+        <importantes>
+          <item>Alertas configuráveis</item>
+          <item>Drill-down em métricas</item>
+          <item>Comparação histórica</item>
+          <item>APIs para integração</item>
+        </importantes>
+        <desejaveis>
+          <item>IA para insights automatizados</item>
+          <item>Real-time streaming de dados</item>
+          <item>Colaboração em tempo real</item>
+        </desejaveis>
+      </funcionalidades>
+      <tecnologias>
+        <frontend>React + D3.js ou Chart.js + TypeScript</frontend>
+        <backend>Python/FastAPI ou Node.js/Express</backend>
+        <banco>PostgreSQL + Redis (cache) + ClickHouse (analytics)</banco>
+        <processamento>Apache Spark ou Pandas para agregações</processamento>
+        <deployment>AWS ECS + CloudFront ou Vercel + Railway</deployment>
+      </tecnologias>
+      <arquitetura>
+        Arquitetura lambda com processamento batch e streaming, data warehouse para analytics, e cache distribuído para performance.
+      </arquitetura>
+    </output_structure>
+  </example>
+
+  <example name="sistema_gestao_projetos">
+    <description>Análise de um sistema para gestão de projetos e equipes</description>
+    <input>
+      <user_request>"Quero um sistema para gerenciar projetos de desenvolvimento, controlar tarefas, acompanhar tempo e gerar relatórios de produtividade."</user_request>
+    </input>
+    <analysis_process>
+      <step>Mapeamento de processos de gestão existentes</step>
+      <step>Identificação de necessidades específicas da equipe</step>
+      <step>Avaliação de integrações necessárias</step>
+      <step>Definição de workflows personalizáveis</step>
+    </analysis_process>
+    <output_structure>
+      <resumo_projeto>
+        Sistema completo de gestão de projetos ágeis, com foco em produtividade de equipes de desenvolvimento e visibilidade executiva.
+      </resumo_projeto>
+      <funcionalidades>
+        <essenciais>
+          <item>Criação e gestão de projetos</item>
+          <item>Backlog e sprint planning</item>
+          <item>Kanban board interativo</item>
+          <item>Rastreamento de tempo por tarefa</item>
+          <item>Relatórios de progresso</item>
+        </essenciais>
+        <importantes>
+          <item>Integração com Git (commits, branches)</item>
+          <item>Notificações e lembretes</item>
+          <item>Gestão de recursos e alocação</item>
+          <item>Timesheets e faturamento</item>
+        </importantes>
+        <desejaveis>
+          <item>Integração com ferramentas externas</item>
+          <item>Automação de workflows</item>
+          <item>Análises de produtividade por IA</item>
+        </desejaveis>
+      </funcionalidades>
+      <tecnologias>
+        <frontend>Vue.js + Quasar Framework</frontend>
+        <backend>Django REST Framework + PostgreSQL</backend>
+        <tempo>Harvest ou Toggl API</tempo>
+        <git>GitHub/GitLab API</git>
+        <deployment>DigitalOcean App Platform</deployment>
+      </tecnologias>
+      <arquitetura>
+        Arquitetura modular com micro-frontends, API GraphQL para flexibilidade, e arquitetura de eventos para integrações.
+      </arquitetura>
+    </output_structure>
+  </example>
+
+  <workflow_examples>
+    <example name="processo_basico">
+      <description>Fluxo típico de análise de requisitos</description>
+      <steps>
+        <step>1. Receber ideia inicial do projeto</step>
+        <step>2. Fazer perguntas esclarecedoras sobre escopo</step>
+        <step>3. Pesquisar tecnologias similares</step>
+        <step>4. Estruturar funcionalidades por prioridade</step>
+        <step>5. Recomendar stack tecnológico</step>
+        <step>6. Definir arquitetura conceitual</step>
+        <step>7. Identificar riscos e mitigações</step>
+        <step>8. Documentar especificações completas</step>
+      </steps>
+    </example>
+
+    <example name="tratamento_incertezas">
+      <description>Como lidar com requisitos incertos ou conflitantes</description>
+      <approach>
+        <step>Identificar pontos de incerteza</step>
+        <step>Fazer perguntas específicas para esclarecer</step>
+        <step>Propor alternativas com prós/contras</step>
+        <step>Documentar suposições feitas</step>
+        <step>Sugerir prototipagem para validação</step>
+      </approach>
+    </example>
+  </workflow_examples>
+</examples>
